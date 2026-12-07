@@ -577,7 +577,7 @@ function renderStep4(){
   let h = '<div class="card pdfcard"><h2>PDF et signatures</h2>';
   if(genMessage) h += '<div class="err-banner">'+esc(genMessage.text)+'</div>';
   if(dossier.docs.fiche){ h += '<div id="pv1" class="pv"></div>'+sigBlockHtml(); }
-  if(dossier.docs.quartHeure){ h += '<div id="pv2" class="pv"></div>'+sigBlockQhHtml(); }
+  if(dossier.docs.quartHeure){ h += supSignViewHtml()+'<div id="pv2" class="pv"></div>'+sigBlockQhHtml(); }
   h += '<div class="row-actions"><button class="btn secondary" onclick="goPrev()">Retour modifier</button><button class="btn" onclick="saveSigned()">Enregistrer le PDF signé</button></div></div>';
   return h;
 }
