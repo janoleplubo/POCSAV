@@ -129,7 +129,7 @@ const QH_GROUPS = [
   { nom:"Manutention et bruit", lines:[
     "## Risque de manutention manuelle",
     "- Charge lourde ou encombrante : porter à deux ou utiliser un chariot.",
-    "- Dos droit, genoux fléchis, charge près du corps. Ne pas tourner le buste.",,
+    "- Dos droit, genoux fléchis, charge près du corps. Ne pas tourner le buste.",
     "## Risque bruit",
     "- Bouchons ou casque anti-bruit dès qu'on doit hausser la voix pour se faire entendre.",
     "- Une audition perdue ne revient pas."
@@ -213,7 +213,7 @@ function computeThemesText(){
   const f = qhFlags();
   const out = [];
   CONFIG.socleQuartHeure.forEach(l=>out.push(l));
-  g.lines.forEach(l=>out.push(l.replace("@ADRESSE@", qhAdresse() || DOTS)));
+  (g.lines||[]).filter(l=>typeof l==="string").forEach(l=>out.push(l.replace("@ADRESSE@", qhAdresse() || DOTS)));
   Object.keys(QH_SPECIAUX).forEach(k=>{ if(f[k]) QH_SPECIAUX[k].lines.forEach(l=>out.push(l)); });
   return out.join("\n");
 }
@@ -679,7 +679,7 @@ function applySettings(o){
   ["corpsDeMetier","risques","epi","textes","socleQuartHeure"].forEach(k=>{ if(o[k]!==undefined) CONFIG[k] = clone(o[k]); });
   if(o.accessCode!==undefined && o.accessCode!=="") CONFIG.accessCode = o.accessCode;
   CONFIG.adminCodeHash = o.adminCodeHash || CONFIG.adminCodeHash || "";
-  if(Array.isArray(o.qhGroups)){ QH_GROUPS.length = 0; clone(o.qhGroups).forEach(g=>QH_GROUPS.push(g)); }
+  if(Array.isArray(o.qhGroups)){ QH_GROUPS.length = 0; clone(o.qhGroups).forEach(g=>{ if(g && Array.isArray(g.lines)) g.lines = g.lines.filter(l=>typeof l==="string"); QH_GROUPS.push(g); }); }
   if(o.qhSpeciaux && typeof o.qhSpeciaux==="object"){ Object.keys(QH_SPECIAUX).forEach(k=>delete QH_SPECIAUX[k]); Object.assign(QH_SPECIAUX, clone(o.qhSpeciaux)); }
   SETTINGS_INFO.updated = o.updated || "";
 }
