@@ -1,3 +1,4 @@
+const APP_VERSION = "88";
 function defaultConfig(){
   return {
     accessCode: "2104",
@@ -458,7 +459,7 @@ function renderGate(){
       '<input type="password" placeholder="Code d\'accès" value="'+esc(gateInput)+'" oninput="updateGateInput(this.value)" onkeydown="if(event.key===\'Enter\')submitGate()" autocomplete="off">'+
       (gateError? '<div class="error-msg">'+esc(gateError)+'</div>' : '')+
       '<button class="btn" onclick="submitGate()">Entrer</button>'+
-      '<p class="gate-foot">Outil créé par Jean Bourdel pour Paris Ouest Construction. Usage interne.</p>'+
+      '<p class="gate-foot">Outil créé par Jean Bourdel pour Paris Ouest Construction. Usage interne.<br><span style="opacity:.7">Version '+APP_VERSION+'</span></p>'+
     '</div>'+
   '</div></div>';
 }
@@ -758,7 +759,7 @@ function render(){
     if(currentStep==="pdf") html += renderStep4();
     if(currentStep==="materiel") html += renderStepMateriel();
     html += '</main>';
-    html += '<div class="footer-note">Paris Ouest Construction — outil interne créé par Jean Bourdel. Ne pas diffuser en dehors de l\'entreprise. <span style="opacity:.7">Version 87 · web et mobile · 14/12/2026</span></div>';
+    html += '<div class="footer-note">Paris Ouest Construction — outil interne créé par Jean Bourdel. Ne pas diffuser en dehors de l\'entreprise. <span style="opacity:.7">Version '+APP_VERSION+' · web et mobile · 14/12/2026</span></div>';
   }
   app.innerHTML = html;
   if(currentStep!=="pdf"){ signMode = false; pdfReady = false; }
