@@ -677,6 +677,10 @@ function buildSettings(){
 function applySettings(o){
   if(!o || typeof o!=="object") return;
   ["corpsDeMetier","risques","epi","textes","socleQuartHeure"].forEach(k=>{ if(o[k]!==undefined) CONFIG[k] = clone(o[k]); });
+  /* modes opératoires "auto" des réglages par défaut : ajoutés s'ils manquent dans le fichier de réglages */
+  if(Array.isArray(o.corpsDeMetier) && typeof SETTINGS_DEFAULTS!=="undefined" && SETTINGS_DEFAULTS.corpsDeMetier){
+    SETTINGS_DEFAULTS.corpsDeMetier.filter(m=>m.auto && !CONFIG.corpsDeMetier.some(x=>x.id===m.id)).forEach(m=>CONFIG.corpsDeMetier.push(clone(m)));
+  }
   if(o.accessCode!==undefined && o.accessCode!=="") CONFIG.accessCode = o.accessCode;
   CONFIG.adminCodeHash = o.adminCodeHash || CONFIG.adminCodeHash || "";
   if(Array.isArray(o.qhGroups)){ QH_GROUPS.length = 0; clone(o.qhGroups).forEach(g=>{ if(g && Array.isArray(g.lines)) g.lines = g.lines.filter(l=>typeof l==="string"); QH_GROUPS.push(g); }); }

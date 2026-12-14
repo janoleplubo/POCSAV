@@ -1,5 +1,8 @@
 /* ===== Quitus de levée de réserves (SAV) — module indépendant =====
    Écran « Que faut-il préparer ? » → bouton Quitus → formulaire → PDF à imprimer ou à signer sur l'écran. */
+/* Fonctions d'appoint si l'appli hôte ne les a pas (CASVP) */
+if(typeof dateFr==="undefined") window.dateFr = function(iso){ const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(iso||""); return m?(m[3]+"/"+m[2]+"/"+m[1]):(iso||""); };
+function qShowPdf(){ if(typeof pdfShowPages==="function") pdfShowPages(lastPdfBlob, lastPdfUrl, [{boxId:"pv", from:1, to:999}]); else showPdf(); }
 const quitus = { open:false, step:"form", mode:null, chantier:"", date:"", appart:"", nom:"", reserves:"", locataire:"", sig:null };
 function qIsoToday(){ const d=new Date(), p=n=>String(n).padStart(2,"0"); return d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate()); }
 function qOpen(){
@@ -125,14 +128,15 @@ renderStepSelect = function(){
 };
 const _qToggle = toggleDocOther;
 toggleDocOther = function(k,c){ if(c) quitus.selected = false; return _qToggle(k,c); };
+if(typeof toggleDocMateriel==='function'){ const _qMat = toggleDocMateriel; toggleDocMateriel = function(c){ if(c) quitus.selected = false; return _qMat(c); }; }
 const _qNew = newDossier;
 newDossier = function(){ const old = dossier; _qNew(); if(dossier!==old) quitus.selected = false; };
 goStep = function(k){ quitus.open = false; return _qGoStep(k); };
 render = function(){
   if(!(typeof unlocked!=="undefined" && unlocked && !settingsOpen && quitus.open && CONFIG)) return _qRender();
   const app = document.getElementById("app");
-  app.className = ""; app.innerHTML = renderTopbar()+'<main>'+renderQuitus()+'</main><div class="footer-note">Paris Ouest Construction — outil interne SAV créé par Jean Bourdel. Ne pas diffuser en dehors de l\'entreprise.<br>Version '+SAV_VERSION+'</div>';
-  autosizeAll();
-  if(quitus.step==="done" || quitus.step==="sign"){ showPdf(); }
+  app.className = ""; app.innerHTML = renderTopbar()+'<main>'+renderQuitus()+'</main><div class="footer-note">Paris Ouest Construction — outil interne créé par Jean Bourdel. Ne pas diffuser en dehors de l\'entreprise.</div>';
+  if(typeof autosizeAll==='function') autosizeAll();
+  if(quitus.step==="done" || quitus.step==="sign"){ qShowPdf(); }
   if(quitus.step==="sign") signPadInit("qsig", quitus.sig, v=>{ quitus.sig=v; const s=document.getElementById("qsig_ok"); if(s) s.textContent="Signature enregistrée"; });
 };

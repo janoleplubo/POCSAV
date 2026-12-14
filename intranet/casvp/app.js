@@ -129,7 +129,12 @@ function defaultConfig(){
        outillage:"",
        risquesTexte:"## Produits d'entretien\n- Lire l'étiquette. Ne jamais mélanger deux produits.\n- Gants. Fenêtre ouverte pendant tout le travail.\n## Fenêtres\n- Escabeau **interdit**. Utiliser une gazelle. Ne jamais se pencher à l'extérieur. Intérieur des fenêtres : les nettoyer fenêtres fermées.\n## Sol mouillé\n- Poser un panneau « sol glissant ».",
        etapes:["Évacuer les derniers gravats","Nettoyer les surfaces","Nettoyer les parties communes"],
-       epi:["gants"], risques:["chimique"]}
+       epi:["gants"], risques:["chimique"]},
+      /* Modes opératoires SAV (ajoutés automatiquement sous les autres) */
+      {"id": "sav_peinture", "nom": "SAV – Reprise enduits et peinture", "nature": "Remise en état esthétique des supports dégradés après infiltration : enduits et revêtements de peinture\nReprise des enduits, ponçage, impression, peinture de finition\nPose de plinthes blanches", "utilises": "Spatules, grattoirs, couteaux à enduire\nBrosses métalliques et abrasifs\nAspirateur ou balayette\nEnduit de rebouchage / lissage (prêt à l'emploi ou équivalent)\nPeinture de finition (mat, velours ou satin selon l'existant)\nRouleaux, pinceaux, bacs à peinture\nPlinthes blanches\nProtections de sols et mobiliers (bâches, adhésifs)", "produits": "XXXX", "outillage": "XXXX", "risquesTexte": "## À compléter\n- XXXX\n## Sécurité collective (à mettre en place)\n- Rubalise", "etapes": ["Protéger les sols, menuiseries, équipements et mobiliers situés à proximité des zones d'intervention, y compris les parties communes (zones circulables).", "Gratter et purger les éléments dégradés pour éliminer toutes les peintures cloquées, écaillées ou non adhérentes, jusqu'à obtenir un support sain, sec et cohérent.", "Éliminer poussières, laitances et débris par soufflage ou aspiration.", "Reconstituer les supports avec un enduit de rebouchage sur les zones purgées, puis laisser sécher selon les préconisations du fabricant.", "Appliquer un enduit de lissage pour obtenir une surface plane et homogène, puis poncer soigneusement après séchage.", "Appliquer une couche d'impression et une couche de finition générale pour uniformiser les fonds et assurer une bonne adhérence des finitions.", "Nettoyer le chantier et évacuer les protections en fin d'intervention."], "epi": [], "risques": [], "auto": true},
+      {"id": "sav_faience", "nom": "SAV – Pose de faïence murale", "nature": "Pose de carreaux de faïence muraux intérieurs, en local sec ou humide\nRéalisation des joints\nFinitions et nettoyage", "utilises": "Carreaux de faïence\nColle C1 ou C2S selon le local et le type de carreaux\nMortier-joint adapté (hydrofuge en local humide)\nPrimaire si le support est poreux\nCroisillons, règle, niveau\nÉponge", "produits": "XXXX", "outillage": "XXXX", "risquesTexte": "## À compléter\n- XXXX\n## Sécurité collective (à mettre en place)\n- Rubalise", "etapes": ["Préparation du support : nettoyer le mur (dépoussiérage, grattage si besoin) et appliquer un primaire si le support est poreux.", "Calepinage et traçage : définir l'alignement horizontal et vertical, prévoir des coupes symétriques aux extrémités.", "Pose des carreaux : colle C1 ou C2S selon le local ; double encollage pour les carreaux de 30 × 30 cm et plus ou en zone humide ; croisillons pour la régularité des joints ; contrôle permanent de l'aplomb et de la planéité.", "Joints : attendre le séchage de la colle (24 h), appliquer le mortier-joint adapté (hydrofuge en local humide), nettoyer à l'éponge humide.", "Réception et nettoyage : vérifier l'alignement, la régularité des joints et des coupes ; nettoyage final et remise en état du chantier."], "epi": [], "risques": [], "auto": true},
+      {"id": "sav_voile", "nom": "SAV – Venue d'eau dans un voile béton en sous-sol", "nature": "Colmatage / rebouchage des venues d'eau\nReprofilage de la zone béton\nÉtanchéité complémentaire", "utilises": "Sika® Plug : mortier à prise ultra-rapide\nSika® MonoTop-412 : mortier de reprofilage\nSikaTop® Seal-107 : revêtement d'imperméabilisation", "produits": "XXXX", "outillage": "XXXX", "risquesTexte": "## À compléter\n- XXXX\n## Sécurité collective (à mettre en place)\n- Rubalise\n- Barrière de police", "etapes": ["Repérer la fuite et délimiter précisément la zone humide.", "Piquer localement (3 à 5 cm) pour l'ancrage du mortier.", "Nettoyer et humidifier le support (sans ruissellement).", "Préparer le produit selon la notice (petites quantités, pâte ferme).", "Appliquer immédiatement et maintenir sous pression manuelle 2 à 3 min.", "Vérifier l'étanchéité, reprendre si nécessaire.", "Reprofiler la zone avec un mortier étanche.", "Appliquer une protection d'imperméabilisation."], "epi": [], "risques": [], "auto": true},
+      {"id": "sav_fissure", "nom": "SAV – Traitement de fissure et étanchéité", "nature": "Colmatage / rebouchage\nReprofilage de la zone béton\nÉtanchéité complémentaire", "utilises": "Sika® Plug ou équivalent : mortier à prise rapide\nFlashing Alezan : résine d'étanchéité\nPinceau / rouleau\nCREPI SEAL maelstrom ou équivalent : joint mastic\nMeuleuse\nProtection usuelle (meuleuse)", "produits": "Sika® Plug ou équivalent : mortier à prise rapide\nFlashing Alezan : résine d'étanchéité\nCREPI SEAL maelstrom ou équivalent : joint mastic", "outillage": "Meuleuse avec sa protection usuelle", "risquesTexte": "## Ventilation\n- Ventiler la zone d'intervention si elle n'est pas à l'air libre.\n## Sécurité collective (à mettre en place)\n- Barrière de police\n- Rubalise\n## Formation requise\n- Port du harnais\n## Protection\n- Vêtements imperméables en cas de projections.", "etapes": ["Décaper les fissures sur toute leur longueur, y compris au pied de l'édicule si nécessaire.", "Ouvrir légèrement la fissure (largeur 5 à 10 mm).", "Éliminer poussières, laitances et débris par soufflage ou aspiration.", "Si l'étanchéité est en place sur la zone fissurée, la déposer localement pour réfection / traitement.", "Remplir la fissure avec du mastic polyuréthane et un fond de joint.", "Reboucher à l'enduit.", "Lisser en surface pour obtenir une zone propre et régulière.", "Reprendre les relevés d'étanchéité si besoin et les joints des solins au pourtour des édicules."], "epi": ["gants", "lunettes", "masque"], "risques": [], "auto": true}
     ],
     socleQuartHeure: [],
     textes: {
@@ -154,17 +159,13 @@ function defaultConfig(){
    ========================================================================= */
 function makeSousTraitant(){
   return {
-    id: uid("st"), entreprise:"", contactNom:"", contactTel:"", nbOuvriers:"",
+    id: uid("st"), type:"st", entreprise:"", contactNom:"", contactTel:"", nbOuvriers:"",
     dateDebut:"", dateFin:"", metiers:[], risques:[], amianteNote:"",
     preview:null, customNom:"", customNature:"", customProduits:"", customOutillage:"", customEtapes:""
   };
 }
 
-const DEFAULT_SITE_INTERVENTION =
-  "Opération « coup de poing » : rénovation d'appartements dans une résidence seniors occupée.\n"+
-  "Dans chaque logement, nous déposons tout l'existant (murs, sols, électricité, appareils sanitaires), puis nous remettons tout à neuf.\n"+
-  "Objectif : un logement neuf et plus de punaises de lit, grâce à la dépose de tout ce qui est en bois.\n"+
-  "Travaux logement par logement. Les résidents sont présents dans l'immeuble : site occupé.";
+const DEFAULT_SITE_INTERVENTION = "";
 function makeDossier(){
   return {
     docs:{ fiche:true, quartHeure:true, affichages:true, urgence:true, materiel:false },
@@ -176,7 +177,7 @@ function makeDossier(){
   };
 }
 const STEP_LABELS = {
-  select: "Documents", chantier: "Chantier", "sous-traitants": "Sous-traitants",
+  select: "Documents", chantier: "Chantier", "sous-traitants": "Intervenants",
   apercu: "Aperçu", pdf: "PDF", materiel: "Matériel"
 };
 function activeStepKeys(){
@@ -214,6 +215,7 @@ function computePreview(st){
   }
   const produits = groupedField("produits");
   const outillage = groupedField("outillage");
+  const utilises = groupedField("utilises");
 
   const metiersAvecEtapes = metiers.filter(m => (m.etapes||[]).length);
   let etapesText;
@@ -249,6 +251,7 @@ function computePreview(st){
   return {
     nature: nature || "—",
     produits: produits || "Aucun produit dangereux.",
+    utilises: utilises,
     outillage: outillage || "Aucun outil dangereux.",
     etapesText: etapesText || "—",
     epiText: epiText,
@@ -261,13 +264,14 @@ function computePreview(st){
 function renderFicheIntervention(D, st, index){
   if(!st.preview) st.preview = computePreview(st);
   D.newPage();
-  D.header("FICHE DE 1ère INTERVENTION SOUS-TRAITANT", "Présentation / validation des modes opératoires et consignes de sécurité");
+  D.header("FICHE DE 1ère INTERVENTION", "Présentation / validation des modes opératoires et consignes de sécurité");
   D.keyValue("Chantier", dossier.nomChantier);
   D.keyValue("Affaire / Code", dossier.affaire);
   D.keyValue("Adresse du site", dossier.adresse);
   D.keyValue("Conducteur de travaux / Responsable Paris Ouest", dossier.cdtNom);
-  D.keyValue("Entreprise sous-traitante", st.entreprise);
-  D.keyValue("Contact sur site", (st.contactNom||"—")+"  —  "+(st.contactTel||"—"));
+  if(st.type==="compagnon"){ D.keyValue("Intervenant", "Paris Ouest Construction (compagnons)"); }
+  else { D.keyValue("Entreprise sous-traitante", st.entreprise);
+  D.keyValue("Contact sur site", (st.contactNom||"—")+"  —  "+(st.contactTel||"—")); }
   D.keyValue("Dates d'intervention", (st.dateDebut||dossier.dateDebut||"—")+" au "+(st.dateFin||dossier.dateFin||"—"));
   D.keyValue("Nombre d'ouvriers", st.nbOuvriers || "—");
   D.y += 3;
@@ -280,6 +284,7 @@ function renderFicheIntervention(D, st, index){
     D.y += 2; }
   D.subheading("Nature des travaux");
   drawThemes(D, toThemes(st.preview.nature), FICHE_TH); D.y += 2;
+  if((st.preview.utilises||"").trim()){ D.subheading("Produits utilisés"); drawThemes(D, toThemes(st.preview.utilises), FICHE_TH); D.y += 2; }
   D.subheading("Étapes d'intervention");
   drawThemes(D, toThemes(st.preview.etapesText), FICHE_TH); D.y += 2;
 
@@ -368,7 +373,7 @@ let pdfRanges = { st:{}, qh:null }, lastPdfBlob = null, pdfReady = false;
 function pdfFileName(){
   const d = dossier.docs, nb = [d.fiche,d.quartHeure,d.urgence,d.affichages].filter(Boolean).length;
   const type = nb>1 ? "Démarrage de chantier" : d.fiche ? "Fiche de première intervention" : d.quartHeure ? "1-4 dh sécurité" : d.urgence ? "Fiche d'urgence" : d.affichages ? "Affichages chantier" : "Démarrage de chantier";
-  const sts = d.fiche ? dossier.sousTraitants.map(st=>(st.entreprise||"").trim()).filter(Boolean).join("+") : "";
+  const sts = d.fiche ? dossier.sousTraitants.map(st=>st.type==="compagnon" ? "POC" : (st.entreprise||"").trim()).filter(Boolean).join("+") : "";
   const parts = [type, (dossier.affaire||"").trim(), (dossier.nomChantier||"").trim(), sts];
   if(!d.fiche && nb===1 && d.quartHeure) parts.push((dossier.cdtNom||"").trim().split(/\s+/).filter(Boolean).map(w=>w[0].toUpperCase()).join(""));
   const qhSeul = !d.fiche && nb===1 && d.quartHeure;
@@ -526,7 +531,7 @@ function renderStep1(){
     h += field("Date de début", dossier.dateDebut, "dateDebut", "", "date");
     h += field("Date de fin (estimée)", dossier.dateFin, "dateFin", "", "date");
     h += '</div>';
-    h += '<div class="field"><label>Site et intervention (à adapter à ce chantier)</label><textarea rows="5" placeholder="Décrivez le site et ce qui va se passer : type d\'immeuble, habitants, nombre de logements, déroulement…" oninput="dossier.siteIntervention=this.value">'+esc(dossier.siteIntervention||"")+'</textarea><p class="small-note">Texte proposé pour les opérations coup de poing : modifiez-le ou effacez-le. Vide, le PDF imprime des lignes pointillées à remplir à la main.</p></div>';
+    h += '<div class="field"><label>Site, intervention et rappel du sinistre</label><textarea rows="5" placeholder="Type d\'immeuble, habitants présents, nombre de logements, RAPPEL DU SINISTRE, déroulement…" oninput="dossier.siteIntervention=this.value">'+esc(dossier.siteIntervention||"")+'</textarea><p class="small-note">Type d\'immeuble, habitants, rappel du sinistre, déroulement. Vide, le PDF imprime des lignes pointillées à remplir à la main.</p></div>';
   } else if(dossier.docs.quartHeure){
     h += '<div class="grid2">'+field("Date du 1/4h sécurité", dossier.dateDebut, "dateDebut", "", "date")+'</div>';
   }
@@ -547,22 +552,29 @@ function renderStep1(){
   h += '</div>';
   return h;
 }
+function setIntervenant(id,type){ const st=dossier.sousTraitants.find(s=>s.id===id); if(!st) return; st.type=type; if(type==="compagnon"){ st.entreprise=""; st.contactNom=""; st.contactTel=""; } render(); }
 function renderStep2(){
   const hint = dossier.docs.fiche
-    ? "Ajoutez un bloc par sous-traitant. Une fiche de 1ère intervention sera générée pour chacun."
-    : "Ajoutez un bloc par sous-traitant : ces informations servent à déterminer les risques et thèmes du 1/4h sécurité.";
-  let h = '<div class="card"><h2>Sous-traitants intervenants</h2><p class="hint">'+hint+'</p>';
+    ? "Un bloc par intervenant, sous-traitant ou compagnon Paris Ouest. Une fiche de 1ère intervention sera générée pour chacun."
+    : "Un bloc par intervenant (sous-traitant ou compagnon) : ces informations servent à déterminer les risques et thèmes du 1/4h sécurité.";
+  let h = '<div class="card"><h2>Intervenants</h2><p class="hint">'+hint+'</p>';
   dossier.sousTraitants.forEach((st, idx)=>{
     h += '<div class="st-card">';
-    h += '<div class="st-card-head"><strong>Sous-traitant '+(idx+1)+(st.entreprise? " — "+esc(st.entreprise):"")+'</strong>';
+    h += '<div class="st-card-head"><strong>'+(st.type==="compagnon"?"Compagnons POC ":"Sous-traitant ")+(idx+1)+(st.entreprise? " — "+esc(st.entreprise):"")+'</strong>';
     h += dossier.sousTraitants.length>1 ? '<button class="btn ghost" onclick="removeSousTraitant(\''+st.id+'\')">Supprimer</button>' : '';
     h += '</div>';
-    h += '<div class="grid2">';
-    h += stField(st.id,"Entreprise","entreprise",st.entreprise);
-    h += stField(st.id,"Nom du contact","contactNom",st.contactNom);
-    h += '</div><div class="grid3">';
-    h += stField(st.id,"Téléphone du contact","contactTel",st.contactTel,"tel");
-    h += stField(st.id,"Nombre d'ouvriers","nbOuvriers",st.nbOuvriers,"number");
+    h += '<div class="qh-switch" style="display:flex;margin:6px 0 12px;border:1.5px solid var(--border);border-radius:12px;overflow:hidden;">'
+      + '<button type="button" class="btn '+(st.type==="compagnon"?'ghost':'')+'" style="flex:1;border-radius:0;" onclick="setIntervenant(\''+st.id+'\',\'st\')">Sous-traitant</button>'
+      + '<button type="button" class="btn '+(st.type==="compagnon"?'':'ghost')+'" style="flex:1;border-radius:0;" onclick="setIntervenant(\''+st.id+'\',\'compagnon\')">Compagnon POC</button></div>';
+    if(st.type!=="compagnon"){
+      h += '<div class="grid2">';
+      h += stField(st.id,"Entreprise","entreprise",st.entreprise);
+      h += stField(st.id,"Nom du contact","contactNom",st.contactNom);
+      h += '</div>';
+    }
+    h += '<div class="grid3">';
+    if(st.type!=="compagnon") h += stField(st.id,"Téléphone du contact","contactTel",st.contactTel,"tel");
+    h += stField(st.id,st.type==="compagnon"?"Nombre de compagnons":"Nombre d'ouvriers","nbOuvriers",st.nbOuvriers,"number");
     h += stField(st.id,"Dates (si différentes du chantier)","dateDebut",st.dateDebut,"date");
     h += '</div>';
 
@@ -599,7 +611,7 @@ function renderStep2(){
     }
     h += '</div>';
   });
-  h += '<button class="btn secondary" onclick="addSousTraitant()">＋ Ajouter un sous-traitant</button>';
+  h += '<button class="btn secondary" onclick="addSousTraitant()">＋ Ajouter un intervenant</button>';
   h += '<div class="row-actions"><button class="btn secondary" onclick="goPrev()">← Retour</button><button class="btn" onclick="goNext()">Continuer vers l\'aperçu →</button></div>';
   h += '</div>';
   return h;
@@ -611,6 +623,7 @@ function renderStep3(){
       if(!st.preview) st.preview = computePreview(st);
       h += '<div class="st-card"><div class="st-card-head"><strong>Fiche — '+esc(st.entreprise||("Sous-traitant "+(idx+1)))+'</strong></div>';
       h += previewField(st.id,"Nature des travaux","nature",st.preview.nature);
+      if((st.preview.utilises||"").trim()) h += previewField(st.id,"Produits utilisés (liste complète)","utilises",st.preview.utilises);
       h += previewField(st.id,"Étapes d'intervention","etapesText",st.preview.etapesText);
       h += '<div class="field"><label>Risques du chantier (## = titre, - = consigne)</label><textarea rows="6" oninput="updatePreviewField(\''+st.id+'\',\'risquesChantierText\',this.value)">'+esc(st.preview.risquesChantierText||"")+'</textarea></div>';
       h += '<div class="field"><label>Risques liés aux travaux (## = titre, - = consigne)</label><textarea rows="8" oninput="updatePreviewField(\''+st.id+'\',\'risquesMetierText\',this.value)">'+esc(st.preview.risquesMetierText||"")+'</textarea></div>';
@@ -746,7 +759,7 @@ function render(){
     if(currentStep==="pdf") html += renderStep4();
     if(currentStep==="materiel") html += renderStepMateriel();
     html += '</main>';
-    html += '<div class="footer-note">Paris Ouest Construction — outil interne créé par Jean Bourdel pour l\'équipe CASVP. Ne pas diffuser en dehors de l\'équipe. <span style="opacity:.7">Version 85 · web et mobile · 14/12/2026</span></div>';
+    html += '<div class="footer-note">Paris Ouest Construction — outil interne créé par Jean Bourdel pour l\'équipe CASVP. Ne pas diffuser en dehors de l\'équipe. <span style="opacity:.7">Version 86 · web et mobile · 14/12/2026</span></div>';
   }
   app.innerHTML = html;
   if(currentStep!=="pdf"){ signMode = false; pdfReady = false; }
