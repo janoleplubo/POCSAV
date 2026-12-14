@@ -1,6 +1,6 @@
 /* ===== Quitus de levée de réserves (SAV) — module indépendant =====
    Écran « Que faut-il préparer ? » → bouton Quitus → formulaire → PDF à imprimer ou à signer sur l'écran. */
-/* Fonctions d'appoint si l'appli hôte ne les a pas (CASVP) */
+/* Fonctions d'appoint si l'appli hôte ne les a pas (autre appli) */
 if(typeof dateFr==="undefined") window.dateFr = function(iso){ const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(iso||""); return m?(m[3]+"/"+m[2]+"/"+m[1]):(iso||""); };
 function qShowPdf(){ if(typeof pdfShowPages==="function") pdfShowPages(lastPdfBlob, lastPdfUrl, [{boxId:"pv", from:1, to:999}]); else showPdf(); }
 const quitus = { open:false, step:"form", mode:null, chantier:"", date:"", appart:"", nom:"", reserves:"", locataire:"", sig:null };

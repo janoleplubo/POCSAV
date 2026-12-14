@@ -641,11 +641,15 @@ function saveSigned(){
 /* ----- affichage du PDF page par page (pdf.js), secours : lecteur du navigateur ----- */
 function loadPdfjs(){ return new Promise((ok,ko)=>{
   if(window.pdfjsLib && window.__pdfWorkerOk) return ok();
-  const V="3.11.174", B="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/"+V+"/";
-  const go=()=>fetch(B+"pdf.worker.min.js").then(r=>{ if(!r.ok) throw new Error("worker"); return r.text(); })
-    .then(txt=>{ pdfjsLib.GlobalWorkerOptions.workerSrc = URL.createObjectURL(new Blob([txt],{type:"text/javascript"})); window.__pdfWorkerOk=true; ok(); }).catch(ko);
-  if(window.pdfjsLib) return go();
-  const s=document.createElement("script"); s.src=B+"pdf.min.js"; s.onload=go; s.onerror=ko; document.head.appendChild(s); }); }
+  /* d'abord la copie locale (fonctionne sans réseau), sinon cdnjs */
+  const LOCAL="../commun/pdfjs/", CDN="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/";
+  const tryB=(B,next)=>{
+    const go=()=>fetch(B+"pdf.worker.min.js").then(r=>{ if(!r.ok) throw new Error("worker"); return r.text(); })
+      .then(txt=>{ pdfjsLib.GlobalWorkerOptions.workerSrc = URL.createObjectURL(new Blob([txt],{type:"text/javascript"})); window.__pdfWorkerOk=true; ok(); }).catch(next);
+    if(window.pdfjsLib) return go();
+    const s=document.createElement("script"); s.src=B+"pdf.min.js"; s.onload=go; s.onerror=next; document.head.appendChild(s);
+  };
+  tryB(LOCAL, ()=>tryB(CDN, ko)); }); }
 let fichePages = 0;
 async function showPdf(){
   const box0=document.getElementById("pv"), b1=document.getElementById("pv1"), b2=document.getElementById("pv2"); if(!(box0||b1||b2)||!lastPdfBlob) return;

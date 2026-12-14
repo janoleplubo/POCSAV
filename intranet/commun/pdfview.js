@@ -2,11 +2,15 @@
    Si pdf.js n'est pas joignable : repli sur le lecteur PDF du navigateur (iframe). */
 function loadPdfjs(){ return new Promise((ok,ko)=>{
   if(window.pdfjsLib && window.__pdfWorkerOk) return ok();
-  const V="3.11.174", B="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/"+V+"/";
-  const go=()=>fetch(B+"pdf.worker.min.js").then(r=>{ if(!r.ok) throw new Error("worker"); return r.text(); })
-    .then(txt=>{ pdfjsLib.GlobalWorkerOptions.workerSrc = URL.createObjectURL(new Blob([txt],{type:"text/javascript"})); window.__pdfWorkerOk=true; ok(); }).catch(ko);
-  if(window.pdfjsLib) return go();
-  const s=document.createElement("script"); s.src=B+"pdf.min.js"; s.onload=go; s.onerror=ko; document.head.appendChild(s); }); }
+  /* d'abord la copie locale (fonctionne sans réseau), sinon cdnjs */
+  const LOCAL="../commun/pdfjs/", CDN="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/";
+  const tryB=(B,next)=>{
+    const go=()=>fetch(B+"pdf.worker.min.js").then(r=>{ if(!r.ok) throw new Error("worker"); return r.text(); })
+      .then(txt=>{ pdfjsLib.GlobalWorkerOptions.workerSrc = URL.createObjectURL(new Blob([txt],{type:"text/javascript"})); window.__pdfWorkerOk=true; ok(); }).catch(next);
+    if(window.pdfjsLib) return go();
+    const s=document.createElement("script"); s.src=B+"pdf.min.js"; s.onload=go; s.onerror=next; document.head.appendChild(s);
+  };
+  tryB(LOCAL, ()=>tryB(CDN, ko)); }); }
 /* jobs : [{ boxId, from, to }] — dessine les pages from..to du blob dans l'élément boxId */
 async function pdfShowPages(blob, url, jobs){
   try{

@@ -1,4 +1,4 @@
-/* Signatures sur tablette/téléphone — CASVP.
+/* Signatures sur tablette/téléphone .
    Choix à la dernière étape : PDF seul (à imprimer) ou PDF avec signatures. */
 let signMode = false;
 function sigToday(){ const d=new Date(); return String(d.getDate()).padStart(2,"0")+"/"+String(d.getMonth()+1).padStart(2,"0")+"/"+d.getFullYear(); }

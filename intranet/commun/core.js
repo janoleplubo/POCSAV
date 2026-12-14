@@ -696,8 +696,11 @@ async function loadSharedSettings(){
   }catch(e){}
   try{
     const ctl = new AbortController(); const t = setTimeout(()=>ctl.abort(), 4000);
-    const r = await fetch(SETTINGS_FILE+"?t="+Date.now(), {cache:"no-store", signal:ctl.signal}); clearTimeout(t);
-    if(!r.ok) return;
+    let r = null;
+    for(const u of (typeof SETTINGS_URLS!=="undefined" ? SETTINGS_URLS : [SETTINGS_FILE])){
+      try{ const x = await fetch(u+"?t="+Date.now(), {cache:"no-store", signal:ctl.signal}); if(x.ok){ r = x; break; } }catch(e){ break; }
+    }
+    clearTimeout(t); if(!r) return;
     const txt = await r.text(); const o = JSON.parse(txt);
     if(o.updated && o.updated===SETTINGS_INFO.updated) return;
     applySettings(o); lsSet(SETTINGS_CACHE_KEY, txt);

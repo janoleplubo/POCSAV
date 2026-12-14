@@ -454,11 +454,11 @@ function renderGate(){
     '<div class="hero-band"><span class="logo-chip"><img src="data:image/png;base64,'+LOGO_BOX_B64+'" alt="Démarrage de chantier"></span>'+
       '<div><h2>Démarrage de chantier</h2><p>Paris Ouest Construction</p></div></div>'+
     '<div class="gate-body">'+
-      '<div class="gate-hint">Accès réservé à l\'équipe CASVP. Saisissez le code fourni par Paris Ouest.</div>'+
+      '<div class="gate-hint">Accès réservé à l\'équipe Paris Ouest Construction. Saisissez le code fourni.</div>'+
       '<input type="password" placeholder="Code d\'accès" value="'+esc(gateInput)+'" oninput="updateGateInput(this.value)" onkeydown="if(event.key===\'Enter\')submitGate()" autocomplete="off">'+
       (gateError? '<div class="error-msg">'+esc(gateError)+'</div>' : '')+
       '<button class="btn" onclick="submitGate()">Entrer</button>'+
-      '<p class="gate-foot">Outil créé par Jean Bourdel pour l\'équipe CASVP. Usage interne.</p>'+
+      '<p class="gate-foot">Outil créé par Jean Bourdel pour Paris Ouest Construction. Usage interne.</p>'+
     '</div>'+
   '</div></div>';
 }
@@ -758,7 +758,7 @@ function render(){
     if(currentStep==="pdf") html += renderStep4();
     if(currentStep==="materiel") html += renderStepMateriel();
     html += '</main>';
-    html += '<div class="footer-note">Paris Ouest Construction — outil interne créé par Jean Bourdel pour l\'équipe CASVP. Ne pas diffuser en dehors de l\'équipe. <span style="opacity:.7">Version 86 · web et mobile · 14/12/2026</span></div>';
+    html += '<div class="footer-note">Paris Ouest Construction — outil interne créé par Jean Bourdel. Ne pas diffuser en dehors de l\'entreprise. <span style="opacity:.7">Version 87 · web et mobile · 14/12/2026</span></div>';
   }
   app.innerHTML = html;
   if(currentStep!=="pdf"){ signMode = false; pdfReady = false; }
