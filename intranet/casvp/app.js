@@ -531,7 +531,7 @@ function renderStep1(){
     h += field("Date de début", dossier.dateDebut, "dateDebut", "", "date");
     h += field("Date de fin (estimée)", dossier.dateFin, "dateFin", "", "date");
     h += '</div>';
-    h += '<div class="field"><label>Site, intervention et rappel du sinistre</label><textarea rows="5" placeholder="Type d\'immeuble, habitants présents, nombre de logements, RAPPEL DU SINISTRE, déroulement…" oninput="dossier.siteIntervention=this.value">'+esc(dossier.siteIntervention||"")+'</textarea><p class="small-note">Type d\'immeuble, habitants, rappel du sinistre, déroulement. Vide, le PDF imprime des lignes pointillées à remplir à la main.</p></div>';
+    h += '<div class="field"><label>Site, intervention ou rappel du sinistre</label><textarea rows="5" placeholder="Type d\'immeuble, habitants présents, nombre de logements, RAPPEL DU SINISTRE, déroulement…" oninput="dossier.siteIntervention=this.value">'+esc(dossier.siteIntervention||"")+'</textarea><p class="small-note">Type d\'immeuble, habitants, rappel du sinistre, déroulement. Vide, le PDF imprime des lignes pointillées à remplir à la main.</p></div>';
   } else if(dossier.docs.quartHeure){
     h += '<div class="grid2">'+field("Date du 1/4h sécurité", dossier.dateDebut, "dateDebut", "", "date")+'</div>';
   }
@@ -563,9 +563,8 @@ function renderStep2(){
     h += '<div class="st-card-head"><strong>'+(st.type==="compagnon"?"Compagnons POC ":"Sous-traitant ")+(idx+1)+(st.entreprise? " — "+esc(st.entreprise):"")+'</strong>';
     h += dossier.sousTraitants.length>1 ? '<button class="btn ghost" onclick="removeSousTraitant(\''+st.id+'\')">Supprimer</button>' : '';
     h += '</div>';
-    h += '<div class="qh-switch" style="display:flex;margin:6px 0 12px;border:1.5px solid var(--border);border-radius:12px;overflow:hidden;">'
-      + '<button type="button" class="btn '+(st.type==="compagnon"?'ghost':'')+'" style="flex:1;border-radius:0;" onclick="setIntervenant(\''+st.id+'\',\'st\')">Sous-traitant</button>'
-      + '<button type="button" class="btn '+(st.type==="compagnon"?'':'ghost')+'" style="flex:1;border-radius:0;" onclick="setIntervenant(\''+st.id+'\',\'compagnon\')">Compagnon POC</button></div>';
+    h += '<div class="seg" role="tablist"><button type="button" class="'+(st.type==="compagnon"?'':'on')+'" onclick="setIntervenant(\''+st.id+'\',\'st\')">Sous-traitant</button>'
+      + '<button type="button" class="'+(st.type==="compagnon"?'on':'')+'" onclick="setIntervenant(\''+st.id+'\',\'compagnon\')">Compagnon POC</button></div>';
     if(st.type!=="compagnon"){
       h += '<div class="grid2">';
       h += stField(st.id,"Entreprise","entreprise",st.entreprise);
