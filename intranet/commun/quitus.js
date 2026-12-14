@@ -116,7 +116,7 @@ function renderQuitus(){
 const _qRender = render, _qSelect = renderStepSelect, _qGoStep = goStep;
 quitus.selected = false;
 const QICO = '<svg viewBox="0 0 24 24"><path d="M9 4h6v3H9z"/><path d="M8 5.5H6.5A1.5 1.5 0 0 0 5 7v12.5A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5V7a1.5 1.5 0 0 0-1.5-1.5H16"/><path d="M8.5 15.5l2.2 2.2 4.3-4.6"/></svg>';
-function qTick(c){ quitus.selected = c; if(c){ dossier.docs.fiche = false; dossier.docs.quartHeure = false; } render(); }
+function qTick(c){ quitus.selected = c; if(c){ Object.keys(dossier.docs).forEach(k=>{ dossier.docs[k] = false; }); } render(); }
 renderStepSelect = function(){
   let h = _qSelect();
   const tile = '<label class="tile'+(quitus.selected?' sel':'')+'"><input type="checkbox" '+(quitus.selected?'checked':'')+' onchange="qTick(this.checked)"><span class="tile-ico">'+QICO+'</span><span class="tile-txt"><b>Quitus de levée de réserves</b><small>Quitus à faire signer au locataire : chantier, appartement, réserves levées.</small></span><span class="tile-chk"></span></label>';
