@@ -18,7 +18,8 @@ self.addEventListener("fetch", e => {
       if(res && res.ok) cache.put(r, res.clone());
       return res;
     }catch(err){
-      const hit = await cache.match(r, {ignoreSearch:true});
+      let hit = await cache.match(r, {ignoreSearch:true});
+      if(!hit && r.url.split("?")[0].endsWith("/")) hit = await cache.match(r.url.split("?")[0] + "index.html");
       return hit || new Response("Hors ligne", {status:503});
     }
   })());
