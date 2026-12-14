@@ -367,19 +367,23 @@ let pdfRanges = { st:{}, qh:null }, lastPdfBlob = null, pdfReady = false;
 /* Nom du fichier : « 1-4 dh sécurité 1466-44 JB » (type de document, n° d'affaire, initiales du conducteur) */
 function pdfFileName(){
   const d = dossier.docs, nb = [d.fiche,d.quartHeure,d.urgence,d.affichages].filter(Boolean).length;
-  const type = nb>1 ? "Démarrage chantier" : d.quartHeure ? "1-4 dh sécurité" : d.fiche ? "Fiche 1ère intervention" : d.urgence ? "Fiche d'urgence" : d.affichages ? "Affichages chantier" : "Démarrage chantier";
-  const ref = (dossier.affaire||"").trim() || (dossier.nomChantier||"").trim();
-  const ini = (dossier.cdtNom||"").trim().split(/\s+/).filter(Boolean).map(w=>w[0].toUpperCase()).join("");
-  const name = [type, ref, ini].filter(Boolean).join(" ") + (pdfWithSigs ? " signé" : "");
+  const type = nb>1 ? "Démarrage de chantier" : d.fiche ? "Fiche de première intervention" : d.quartHeure ? "1-4 dh sécurité" : d.urgence ? "Fiche d'urgence" : d.affichages ? "Affichages chantier" : "Démarrage de chantier";
+  const sts = d.fiche ? dossier.sousTraitants.map(st=>(st.entreprise||"").trim()).filter(Boolean).join("+") : "";
+  const parts = [type, (dossier.affaire||"").trim(), (dossier.nomChantier||"").trim(), sts];
+  if(!d.fiche && nb===1 && d.quartHeure) parts.push((dossier.cdtNom||"").trim().split(/\s+/).filter(Boolean).map(w=>w[0].toUpperCase()).join(""));
+  const qhSeul = !d.fiche && nb===1 && d.quartHeure;
+  const name = (qhSeul ? [type,(dossier.affaire||"").trim()||(dossier.nomChantier||"").trim(),parts[4]].filter(Boolean).join(" ") : parts.filter(Boolean).join("-")) + (pdfWithSigs ? " signé" : "");
   return name.replace(/[\\/:*?"<>|]+/g,"-").replace(/\s+/g," ").trim();
 }
+/* Objet du mail = nom du fichier (sans .pdf) */
 async function sharePdf(){
-  const name = lastPdfFilename.replace(/\.pdf$/i,"");
+  const objet = lastPdfFilename.replace(/\.pdf$/i,"");
+  const corps = "Bonjour,\n\nVeuillez trouver ci-joint : "+objet+".\n\nCordialement,\n"+(dossier.cdtNom||"");
   try{
     const file = new File([lastPdfBlob], lastPdfFilename, {type:"application/pdf"});
-    if(navigator.canShare && navigator.canShare({files:[file]})){ await navigator.share({files:[file], title:name, text:name}); return; }
+    if(navigator.canShare && navigator.canShare({files:[file]})){ await navigator.share({files:[file], title:objet, text:corps}); return; }
   }catch(e){ if(e && e.name==="AbortError") return; }
-  dlPdf(); location.href = "mailto:?subject="+encodeURIComponent(name)+"&body="+encodeURIComponent("Bonjour,\n\nVeuillez trouver ci-joint : "+name+" (fichier téléchargé sur votre appareil, à joindre).\n\nCordialement,\n"+(dossier.cdtNom||""));
+  dlPdf(); location.href = "mailto:?subject="+encodeURIComponent(objet)+"&body="+encodeURIComponent(corps+"\n\n(Le PDF est téléchargé sur votre appareil : à joindre à ce mail.)");
 }
 function dlPdf(){ const a=document.createElement("a"); a.href=lastPdfUrl; a.download=lastPdfFilename; document.body.appendChild(a); a.click(); a.remove(); }
 function generatePdf(withSigs, previewOnly){
