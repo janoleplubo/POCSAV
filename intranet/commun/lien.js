@@ -22,9 +22,7 @@ async function lienSend(payload, titre){
   try{ await navigator.clipboard.writeText(url); alert("Lien copié. Collez-le dans un mail ou un message."); }
   catch(e){ prompt("Copiez ce lien :", url); }
 }
-/* envoi du dossier (appli CASVP) */
-function lienDossier(){ return lienSend({v:1, t:"d", d:dossier}, (typeof lastPdfFilename!=="undefined" && lastPdfFilename ? lastPdfFilename.replace(/\.pdf$/i,"") : "Dossier à signer")); }
-/* envoi du quitus (CASVP et SAV) */
+/* envoi du quitus  */
 function lienQuitus(){ const q=quitus; return lienSend({v:1, t:"q", q:{chantier:q.chantier,date:q.date,appart:q.appart,nom:q.nom,reserves:q.reserves,refExpert:q.refExpert,refDO:q.refDO,obs:q.obs}}, "Quitus à signer "+(q.chantier||"")); }
 /* ouverture d'un lien reçu */
 async function lienOpen(){
@@ -34,10 +32,7 @@ async function lienOpen(){
     const o = await lienDecode(tok);
     history.replaceState(null, "", location.pathname + location.search);
     unlocked = true; gateError = "";
-    if(o.t==="d" && typeof startSigning==="function"){
-      dossier = Object.assign(makeDossier(), o.d); if(!dossier.quartHeure) dossier.quartHeure = makeDossier().quartHeure;
-      currentStep = "pdf"; render(); startSigning();
-    } else if(o.t==="q"){
+    if(o.t==="q"){
       Object.assign(quitus, o.q, {selected:true, open:true, sig:null}); qGenerate(false); quitus.mode=null; quitus.step="sign"; render();
     }
   }catch(e){ console.error(e); alert("Ce lien n'a pas pu être ouvert (incomplet ou coupé). Demandez-en un nouveau."); }

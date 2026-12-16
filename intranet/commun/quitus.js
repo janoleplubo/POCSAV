@@ -22,8 +22,9 @@ function qFileName(){
 function qPdf(signed){
   const { jsPDF } = window.jspdf; const pdf = new jsPDF({ unit:"mm", format:"a4", compress:true }); const D = new Doc(pdf); D.showFooter = true; D.band = false; D.newPage();
   const p = pdf, W = D.pageW, m = D.margin, cw = D.contentW;
-  try{ p.addImage(LOGO_B64,"PNG",W/2-14,D.y+4,28,28); }catch(e){}
-  let y = D.y + 46;
+  const eh = 150*175/731;
+  try{ p.addImage(ENTETE_B64,"PNG",m,D.y+2,150,eh); }catch(e){}
+  let y = D.y + 2 + eh + 16;
   p.setFont("helvetica","bold"); p.setFontSize(20); p.setTextColor(30,30,30); p.text("Quitus de levée de réserves", W/2, y, {align:"center"});
   y += 20;
   const dt = dateFr(quitus.date);
@@ -63,6 +64,10 @@ function qPdf(signed){
   } else if(!signed){
     p.text("Date : "+dt+"   Heure : ........", m+104, y);
   }
+  /* phrase de fin, en bas de page */
+  p.setFont("helvetica","italic"); p.setFontSize(10); p.setTextColor(60,60,60);
+  const fin = p.splitTextToSize("Sans nouvelle de votre part sous 15 jours à réception de la présente, nous considérerons que les travaux effectués ne donnent pas lieu à commentaire et vous donnent entière satisfaction.", cw);
+  p.text(fin, m, Math.max(y+16, 252)); p.setTextColor(30,30,30);
   return pdf.output("blob");
 }
 function qGenerate(signed){
