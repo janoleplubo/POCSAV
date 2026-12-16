@@ -1,4 +1,4 @@
-const APP_VERSION = "94";
+const APP_VERSION = "95";
 function defaultConfig(){
   return {
     accessCode: "2104",
@@ -621,7 +621,7 @@ function renderStep3(){
   if(dossier.docs.fiche){
     dossier.sousTraitants.forEach((st,idx)=>{
       if(!st.preview) st.preview = computePreview(st);
-      h += '<div class="st-card"><div class="st-card-head"><strong>Fiche — '+esc(st.entreprise||("Sous-traitant "+(idx+1)))+'</strong></div>';
+      h += '<div class="st-card"><div class="st-card-head"><strong>Fiche '+(st.type==="compagnon"?"compagnon ":"sous-traitant ")+(idx+1)+(st.type!=="compagnon"&&st.entreprise? " — "+esc(st.entreprise):"")+'</strong></div>';
       h += previewField(st.id,"Nature des travaux","nature",st.preview.nature);
       if((st.preview.utilises||"").trim()) h += previewField(st.id,"Produits utilisés (liste complète)","utilises",st.preview.utilises);
       h += previewField(st.id,"Étapes d'intervention","etapesText",st.preview.etapesText);
