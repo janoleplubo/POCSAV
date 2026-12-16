@@ -22,25 +22,40 @@ function qFileName(){
 function qPdf(signed){
   const { jsPDF } = window.jspdf; const pdf = new jsPDF({ unit:"mm", format:"a4", compress:true }); const D = new Doc(pdf); D.showFooter = true; D.band = false; D.newPage();
   const p = pdf, W = D.pageW, m = D.margin, cw = D.contentW;
-  const eh = 150*175/731;
-  try{ p.addImage(ENTETE_B64,"PNG",m,D.y+2,150,eh); }catch(e){}
-  let y = D.y + 2 + eh + 16;
+  /* en-tête redessiné en vectoriel (texte net à l'impression) */
+  const hy = D.y + 2;
+  try{ p.addImage(LOGO_B64,"PNG",m-2,hy-2,32,32); }catch(e){}
+  const hx = m + 36;
+  p.setTextColor(20,20,20); p.setFont("helvetica","bold"); p.setFontSize(22); p.text("PARIS-OUEST CONSTRUCTION", hx, hy+9);
+  p.setFont("helvetica","normal"); p.setFontSize(8.2);
+  ["ENTREPRISE GÉNÉRALE DE BÂTIMENT DEPUIS 1945","TRAVAUX NEUFS  -  RÉHABILITATION  -  MAINTENANCE","RESTAURATION DE MONUMENTS HISTORIQUES"].forEach((t,i)=>p.text(t, hx, hy+15.5+i*4.4));
+  p.setFont("helvetica","bold"); p.setFontSize(8.6); p.text("78, Bd Saint-Marcel 75005 PARIS  -  Tél : 01 69 74 14 22", hx, hy+29.5);
+  let y = hy + 32 + 24;
   p.setFont("helvetica","bold"); p.setFontSize(20); p.setTextColor(30,30,30); p.text("Quitus de levée de réserves", W/2, y, {align:"center"});
-  y += 20;
+  y += 26;
   const dt = dateFr(quitus.date);
-  const infos = [["Chantier :", quitus.chantier],["Date :", dt],["Lieu :", quitus.appart]];
+  const infos = [["Chantier", quitus.chantier],["Date", dt],["Lieu", quitus.appart]];
   const rex = (quitus.refExpert||"").trim(), rdo = (quitus.refDO||"").trim();
-  const refs = [rex?["Réf. expert : ", rex]:null, rdo?["Réf. DO : ", rdo]:null];   /* à droite, sur les lignes Chantier et Date */
+  const refs = [rex?["Réf. expert", rex]:null, rdo?["Réf. DO", rdo]:null];   /* à droite, sur les lignes Chantier et Date */
   p.setFont("helvetica","bold"); p.setFontSize(12);
-  const vx = m + Math.max(...infos.map(([l])=>p.getTextWidth(l))) + 4;
+  const lwid = ls => Math.max(...ls.map(l=>p.getTextWidth(l)));
+  const colL = m + lwid(infos.map(i=>i[0])) + 1.6;                      /* « : » alignés en colonne, à gauche */
+  const rl = refs.filter(Boolean);
+  let xr = 0, colR = 0;
+  if(rl.length){
+    p.setFont("helvetica","normal");
+    const vw = Math.max(...rl.map(r=>p.getTextWidth(r[1])));
+    p.setFont("helvetica","bold"); const lw2 = lwid(rl.map(r=>r[0]));
+    xr = W - m - (lw2 + 1.6 + 4 + vw); colR = xr + lw2 + 1.6;       /* « : » alignés en colonne, à droite */
+  }
   infos.forEach(([l,v],i)=>{
-    p.setFont("helvetica","bold"); p.setFontSize(12); p.text(l, m, y);
-    p.setFont("helvetica","normal"); p.text(String(v||""), vx, y);
+    p.setFont("helvetica","bold"); p.setFontSize(12); p.text(l, m, y); p.text(":", colL, y);
+    p.setFont("helvetica","normal"); p.text(String(v||""), colL+4, y);
     const r = refs[i];
-    if(r){ const tv = p.getTextWidth(r[1]); p.text(r[1], W-m, y, {align:"right"}); p.setFont("helvetica","bold"); p.text(r[0], W-m-tv, y, {align:"right"}); }
+    if(r){ p.setFont("helvetica","bold"); p.text(r[0], xr, y); p.text(":", colR, y); p.setFont("helvetica","normal"); p.text(r[1], colR+4, y); }
     y += 8;
   });
-  y += 8;
+  y += 16;
   p.setFontSize(13); p.setFont("helvetica","normal");
   const nom = (quitus.nom||"").trim();
   const intro = "Je, soussigné(e) "+(nom||"……………………………………")+", certifie que les réserves suivantes ont bien été levées :";
@@ -49,7 +64,7 @@ function qPdf(signed){
   p.setFontSize(12);
   (lignes.length?lignes:["",""]).forEach(l=>{
     if(!l){ p.setDrawColor(150); p.setLineWidth(0.2); p.line(m+6,y+2,W-m,y+2); y += 9; return; }
-    const ls = p.splitTextToSize(l, cw-8); p.text("•", m+1, y); p.text(ls, m+6, y); y += ls.length*6 + 2.5;
+    const ls = p.splitTextToSize(l, cw-8); p.text("-", m+1, y); p.text(ls, m+6, y); y += ls.length*6 + 2.5;
   });
   y = Math.max(y+14, 190)-11;
   /* observations du locataire */
@@ -77,7 +92,7 @@ function qPdf(signed){
   /* phrase de fin, en bas de page */
   p.setFont("helvetica","italic"); p.setFontSize(10); p.setTextColor(60,60,60);
   const fin = p.splitTextToSize("Sans nouvelle de votre part sous 15 jours à réception de la présente, nous considérerons que les travaux effectués ne donnent pas lieu à commentaire et vous donnent entière satisfaction.", cw);
-  p.text(fin, m, Math.max(y+16, 252)); p.setTextColor(30,30,30);
+  p.text(fin, W/2, Math.max(y+16, 266), {align:"center"}); p.setTextColor(30,30,30);
   return pdf.output("blob");
 }
 function qGenerate(signed){
