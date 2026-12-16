@@ -63,14 +63,14 @@ function qPdfA(signed){
   const W = D.pageW, m = D.margin, cw = D.contentW;
   /* en-tête en vectoriel */
   const hy = D.y + 2;
-  try{ p.addImage(LOGO_B64,"PNG",m-2,hy-2,32,32); }catch(e){}
+  try{ p.addImage(LOGO_B64,"PNG",m-2,hy+0.4,32,32); }catch(e){}
   const hx = m + 36;
   p.setTextColor(20,20,20); p.setFont("helvetica","bold"); p.setFontSize(22); p.text("PARIS-OUEST CONSTRUCTION", hx, hy+9);
   p.setFont("helvetica","normal"); p.setFontSize(8.2);
   ["ENTREPRISE GÉNÉRALE DE BÂTIMENT DEPUIS 1945","TRAVAUX NEUFS  -  RÉHABILITATION  -  MAINTENANCE","RESTAURATION DE MONUMENTS HISTORIQUES"].forEach((t,i)=>p.text(t, hx, hy+15.5+i*4.4));
   p.setFont("helvetica","bold"); p.setFontSize(8.6); p.text("78, Bd Saint-Marcel 75005 PARIS  -  Tél : 01 69 74 14 22", hx, hy+29.5);
   let y = hy + 32 + 24;
-  p.setFont("helvetica","bold"); p.setFontSize(20); p.setTextColor(Q_ORANGE[0],Q_ORANGE[1],Q_ORANGE[2]); p.text("Quitus de levée de réserves", W/2, y, {align:"center"});
+  p.setFont("helvetica","bold"); p.setFontSize(20); p.setTextColor(206,104,58); p.text("Quitus de levée de réserves", W/2, y, {align:"center"});
   p.setTextColor(30,30,30); y += 18;
   /* bloc d'informations, dans un cadre léger */
   const infos = [["Chantier", quitus.chantier],["Date", o.dt],["Lieu", quitus.appart]];
@@ -86,9 +86,9 @@ function qPdfA(signed){
     p.setFont("helvetica","normal"); p.text(String(v||""), colL+4, y);
     const r = refs[i];
     if(r){ p.setFont("helvetica","bold"); p.text(r[0], xr, y); p.text(":", colR, y); p.setFont("helvetica","normal"); p.text(r[1], colR+4, y); }
-    y += 8;
+    y += 6.5;
   });
-  y += 14;
+  y += 20;
   p.setFontSize(13); p.setFont("helvetica","normal");
   const intro = "Je, soussigné(e) "+(o.nom||"……………………………………")+", certifie que les réserves suivantes ont bien été levées :";
   const il = p.splitTextToSize(intro, cw); p.text(il, m, y); y += il.length*6.6 + 4;
@@ -97,10 +97,10 @@ function qPdfA(signed){
     const ls = l ? p.splitTextToSize(l, cw-8) : [""];
     y = qEnsure(D, y, ls.length*6+3);
     if(!l){ p.setFontSize(12); qDots(p, m+6, y, cw-6); y += 9; return; }
-    p.text("-", m+1, y); p.text(ls, m+6, y); y += ls.length*6 + 2.5;
+    p.text("-", m+1, y); p.text(ls, m+6, y); y += ls.length*6 + 3.4;
   });
   /* bloc de fin gardé d'un seul tenant : observations, puis signature à droite */
-  y = qEnsure(D, y+12, 92);
+  y = qEnsure(D, y+16, 80);
   p.setFont("helvetica","bold"); p.setFontSize(12); p.text("Observations éventuelles :", m, y);
   p.setFont("helvetica","normal");
   if(signed){ y += 7; const ol = p.splitTextToSize(o.ob || "SO", cw); p.text(ol, m, y); y += (ol.length-1)*6; }
