@@ -124,7 +124,7 @@ function makeDossier(){
   return {
     docs:{ fiche:true, quartHeure:true, affichages:false, urgence:false, materiel:false }, chrono:"", natureTravaux:"", contactSite:"", nbComp:"2", tel:(function(){ try{ return localStorage.getItem("sav_tel")||""; }catch(e){ return ""; } })(),
     siteIntervention: "",
-    affaire:"", nomChantier:"", adresse:"", cdtNom:(function(){ try{ return localStorage.getItem("sav_cdt")||""; }catch(e){ return ""; } })(), codeAcces:"", dateDebut:defaultStartDate(), dateFin:"", nbZones:1, refExpert:"", refDO:"",
+    affaire:"", nomChantier:"", adresse:"", cdtNom:(function(){ try{ return localStorage.getItem("sav_cdt")||""; }catch(e){ return ""; } })(), codeAcces:"", dateDebut:defaultStartDate(), dateFin:"", nbZones:1,
     sousTraitants:[ makeSousTraitant() ],
     quartHeure:{ participants:[], presentateur:"", supportPar:"", themesText:"", groupe:"", sig:"", siteLine:"" },
     risquesSpec:{ amiante:false, plomb:false, coactivite:false, chaleur:false, elecNonConsigne:false, gazAlimente:false, siteOccupe:false }
@@ -134,7 +134,7 @@ const STEP_LABELS = {
   select: "Documents", chantier: "Chantier", "sous-traitants": "Modes opératoires", apercu: "Aperçu", pdf: "PDF et signatures"
 };
 function activeStepKeys(){ return dossier.docs.fiche ? ["select","chantier","sous-traitants","apercu","pdf"] : ["select","chantier","apercu","pdf"]; }
-const SAV_VERSION = "V19";
+const SAV_VERSION = "V20";
 function computePreview(st){
   const metiers = CONFIG.corpsDeMetier.filter(m => st.metiers.includes(m.id));
   const natureM = metiers.filter(m=>m.nature);
@@ -235,7 +235,6 @@ function renderFicheIntervention(D, st, index){
     if((st.entreprise||"").trim()){ droite.splice(0,0,["Entreprise sous-traitante",st.entreprise],["Contact de l'entreprise",(st.contactNom||"—")+" — "+(st.contactTel||"—")]); }
     const gauche=[]; if((dossier.nomChantier||"").trim()) gauche.push(["Chantier",dossier.nomChantier]);
     gauche.push(["Adresse du site d'intervention",dossier.adresse],["Contact sur place",dossier.contactSite],["Dates d'intervention",(dateFr(dossier.dateDebut)||"—")+(dossier.dateFin?" au "+dateFr(dossier.dateFin):"")]);
-    if((dossier.refExpert||"").trim()) gauche.push(["Réf. expert",dossier.refExpert.trim()]); if((dossier.refDO||"").trim()) gauche.push(["Réf. DO",dossier.refDO.trim()]);
     D.infoCols(gauche, droite); }
   D.y += 3;
 
@@ -409,8 +408,6 @@ function renderStep1(){
   h += field("Téléphone", dossier.tel, "tel", "ex. 06 12 34 56 78", "tel");
   h += '</div>';
   h += field("Adresse du site d'intervention", dossier.adresse, "adresse", "ex. 12 rue de la Résidence, 75015 Paris");
-  h += '<div style="margin:6px 0 10px 14px;padding:8px 12px 2px;border-left:3px solid #1b5fa8;background:#f3f7fb;"><div class="small-note" style="margin:0 0 6px;font-weight:700;color:#1b5fa8;">Expertise (rien d\'imprimé si vide)</div><div class="grid2">'
-    + field("Réf. expert", dossier.refExpert, "refExpert", "") + field("Réf. DO", dossier.refDO, "refDO", "") + '</div></div>';
   h += field("Contact sur place", dossier.contactSite, "contactSite", "ex. Mme Dupont, gardienne (nom et téléphone)");
   h += field("Nombre de compagnons", dossier.nbComp, "nbComp", "ex. 2", "number");
   if(dossier.docs.fiche){

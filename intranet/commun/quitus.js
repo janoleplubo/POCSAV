@@ -8,8 +8,6 @@ function qIsoToday(){ const d=new Date(), p=n=>String(n).padStart(2,"0"); return
 function qOpen(){
   quitus.open = true; quitus.step = "form"; quitus.mode = null; quitus.sig = null;
   if(!quitus.date) quitus.date = qIsoToday();
-  if(!quitus.refExpert) quitus.refExpert = (dossier.refExpert||"");
-  if(!quitus.refDO) quitus.refDO = (dossier.refDO||"");
   if(!quitus.chantier) quitus.chantier = (dossier.affaire||"") || (dossier.nomChantier||"");
   window.scrollTo(0,0); render();
 }

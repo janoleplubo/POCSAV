@@ -1,4 +1,4 @@
-const APP_VERSION = "92";
+const APP_VERSION = "93";
 function defaultConfig(){
   return {
     accessCode: "2104",
@@ -171,7 +171,7 @@ function makeDossier(){
   return {
     docs:{ fiche:true, quartHeure:true, affichages:true, urgence:true, materiel:false },
     siteIntervention: DEFAULT_SITE_INTERVENTION,
-    affaire:"", nomChantier:"", adresse:"", cdtNom:"", codeAcces:"", dateDebut:defaultStartDate(), dateFin:"", nbZones:1, refExpert:"", refDO:"",
+    affaire:"", nomChantier:"", adresse:"", cdtNom:"", codeAcces:"", dateDebut:defaultStartDate(), dateFin:"", nbZones:1,
     sousTraitants:[ makeSousTraitant() ],
     quartHeure:{ presentateur:"", supportPar:"", themesText:"", groupe:"", sig:"", siteLine:"" },
     risquesSpec:{ amiante:false, plomb:false, coactivite:false, chaleur:false, elecNonConsigne:false, gazAlimente:false, siteOccupe:false }
@@ -269,8 +269,6 @@ function renderFicheIntervention(D, st, index){
   D.keyValue("Chantier", dossier.nomChantier);
   D.keyValue("Affaire / Code", dossier.affaire);
   D.keyValue("Adresse du site", dossier.adresse);
-  if((dossier.refExpert||"").trim()) D.keyValue("Réf. expert", dossier.refExpert.trim());
-  if((dossier.refDO||"").trim()) D.keyValue("Réf. DO", dossier.refDO.trim());
   D.keyValue("Conducteur de travaux / Responsable Paris Ouest", dossier.cdtNom);
   if(st.type==="compagnon"){ D.keyValue("Intervenant", "Paris Ouest Construction (compagnons)"); }
   else { D.keyValue("Entreprise sous-traitante", st.entreprise);
@@ -527,10 +525,6 @@ function renderStep1(){
   h += field("Conducteur de travaux (votre nom)", dossier.cdtNom, "cdtNom", "ex. Jean Bourdel");
   if(adresseVisible()){
     h += field("Adresse du site d'intervention", dossier.adresse, "adresse", "ex. 12 rue de la Résidence, 75015 Paris");
-  }
-  if(dossier.docs.fiche){
-    h += '<div style="margin:6px 0 10px 14px;padding:8px 12px 2px;border-left:3px solid #1b5fa8;background:#f3f7fb;"><div class="small-note" style="margin:0 0 6px;font-weight:700;color:#1b5fa8;">SAV uniquement (rien d\'imprimé si vide)</div><div class="grid2">'
-      + field("Réf. expert", dossier.refExpert, "refExpert", "") + field("Réf. DO", dossier.refDO, "refDO", "") + '</div></div>';
   }
   if(dossier.docs.fiche){
     h += '<div class="grid3">';
