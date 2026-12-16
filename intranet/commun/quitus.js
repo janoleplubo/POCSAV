@@ -61,32 +61,32 @@ function qPdf(signed){ return QUITUS_DESIGN==="B" ? qPdfB(signed) : qPdfA(signed
 function qPdfA(signed){
   const [p, D] = qNewPdf(); const o = qData();
   const W = D.pageW, m = D.margin, cw = D.contentW;
-  /* en-tête en vectoriel */
-  const hy = D.y + 2;
-  try{ p.addImage(LOGO_B64,"PNG",m-2,hy+0.4,32,32); }catch(e){}
-  const hx = m + 36;
-  p.setTextColor(20,20,20); p.setFont("helvetica","bold"); p.setFontSize(22); p.text("PARIS-OUEST CONSTRUCTION", hx, hy+9);
-  p.setFont("helvetica","normal"); p.setFontSize(8.2);
-  ["ENTREPRISE GÉNÉRALE DE BÂTIMENT DEPUIS 1945","TRAVAUX NEUFS  -  RÉHABILITATION  -  MAINTENANCE","RESTAURATION DE MONUMENTS HISTORIQUES"].forEach((t,i)=>p.text(t, hx, hy+15.5+i*4.4));
-  p.setFont("helvetica","bold"); p.setFontSize(8.6); p.text("78, Bd Saint-Marcel 75005 PARIS  -  Tél : 01 69 74 14 22", hx, hy+29.5);
-  let y = hy + 32 + 24;
-  p.setFont("helvetica","bold"); p.setFontSize(20); p.setTextColor(206,104,58); p.text("Quitus de levée de réserves", W/2, y, {align:"center"});
+  /* en-tête en vectoriel : le bloc texte a exactement la hauteur du logo (recadré) */
+  const hy = D.y + 3, hh = 25.4, lw = hh*249/232;
+  try{ p.addImage(LOGO_CROP_B64,"PNG",m,hy,lw,hh); }catch(e){}
+  const hx = m + lw + 5.3;
+  p.setTextColor(20,20,20); p.setFont("helvetica","bold"); p.setFontSize(18.75); p.text("PARIS-OUEST CONSTRUCTION", hx, hy+5.1);
+  p.setFont("helvetica","normal"); p.setFontSize(7.5); p.setTextColor(50,50,50);
+  ["ENTREPRISE GÉNÉRALE DE BÂTIMENT DEPUIS 1945","TRAVAUX NEUFS - RÉHABILITATION - MAINTENANCE","RESTAURATION DE MONUMENTS HISTORIQUES"].forEach((t,i)=>p.text(t, hx, hy+11.5+i*3.97));
+  p.setFont("helvetica","bold"); p.setFontSize(7.9); p.setTextColor(20,20,20); p.text("78, Bd Saint-Marcel 75005 PARIS - Tél : 01 69 74 14 22", hx, hy+24.8);
+  let y = hy + hh + 22;
+  p.setFont("helvetica","bold"); p.setFontSize(22.5); p.setTextColor(206,104,58); p.text("Quitus de levée de réserves", W/2, y, {align:"center"});
   p.setTextColor(30,30,30); y += 18;
   /* bloc d'informations, dans un cadre léger */
   const infos = [["Chantier", quitus.chantier],["Date", o.dt],["Lieu", quitus.appart]];
   const refs = [o.rex?["Réf. expert", o.rex]:null, o.rdo?["Réf. DO", o.rdo]:null];
-  p.setFont("helvetica","bold"); p.setFontSize(12);
+  p.setFont("helvetica","bold"); p.setFontSize(10.5);
   const lwid = ls => Math.max(...ls.map(l=>p.getTextWidth(l)));
   const colL = m + lwid(infos.map(i=>i[0])) + 1.6;
   const rl = refs.filter(Boolean); let xr = 0, colR = 0;
   if(rl.length){ p.setFont("helvetica","normal"); const vw = Math.max(...rl.map(r=>p.getTextWidth(r[1]))); p.setFont("helvetica","bold");
     const lw2 = lwid(rl.map(r=>r[0])); xr = W - m - (lw2 + 1.6 + 4 + vw); colR = xr + lw2 + 1.6; }
   infos.forEach(([l,v],i)=>{
-    p.setFont("helvetica","bold"); p.setFontSize(12); p.text(l, m, y); p.text(":", colL, y);
+    p.setFont("helvetica","bold"); p.setFontSize(10.5); p.text(l, m, y); p.text(":", colL, y);
     p.setFont("helvetica","normal"); p.text(String(v||""), colL+4, y);
     const r = refs[i];
     if(r){ p.setFont("helvetica","bold"); p.text(r[0], xr, y); p.text(":", colR, y); p.setFont("helvetica","normal"); p.text(r[1], colR+4, y); }
-    y += 6.5;
+    y += 6.2;
   });
   y += 20;
   p.setFontSize(13); p.setFont("helvetica","normal");
