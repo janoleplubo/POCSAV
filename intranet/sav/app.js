@@ -86,7 +86,7 @@ function defaultConfig(){
        risquesTexte:"## À compléter\n- XXXX",
        etapes:["Repérer la fuite et délimiter précisément la zone humide.","Piquer localement (3 à 5 cm) pour l'ancrage du mortier.","Nettoyer et humidifier le support (sans ruissellement).","Préparer le produit selon la notice (petites quantités, pâte ferme).","Appliquer immédiatement et maintenir sous pression manuelle 2 à 3 min.","Vérifier l'étanchéité, reprendre si nécessaire.","Reprofiler la zone avec un mortier étanche.","Appliquer une protection d'imperméabilisation."],
        epi:[], epiXXXX:true, risques:[], coll:["rubalise","barriere"], form:[]},
-      {id:"fissure", nom:"Traitement de fissure et étanchéité",
+      {id:"fissure", nom:"Traitement de fissure",
        nature:"Colmatage / rebouchage\nReprofilage de la zone béton\nÉtanchéité complémentaire",
        utilises:"Sika® Plug ou équivalent : mortier à prise rapide\nFlashing Alezan : résine d'étanchéité\nPinceau / rouleau\nCREPI SEAL maelstrom ou équivalent : joint mastic\nMeuleuse\nProtection usuelle (meuleuse)",
        produits:"Sika® Plug ou équivalent : mortier à prise rapide\nFlashing Alezan : résine d'étanchéité\nCREPI SEAL maelstrom ou équivalent : joint mastic",

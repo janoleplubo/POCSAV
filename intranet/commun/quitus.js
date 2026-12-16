@@ -3,7 +3,7 @@
 /* Fonctions d'appoint si l'appli hôte ne les a pas (autre appli) */
 if(typeof dateFr==="undefined") window.dateFr = function(iso){ const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(iso||""); return m?(m[3]+"/"+m[2]+"/"+m[1]):(iso||""); };
 function qShowPdf(){ if(typeof pdfShowPages==="function") pdfShowPages(lastPdfBlob, lastPdfUrl, [{boxId:"pv", from:1, to:999}]); else showPdf(); }
-const quitus = { open:false, step:"form", mode:null, chantier:"", date:"", appart:"", nom:"", reserves:"", locataire:"", sig:null };
+const quitus = { open:false, step:"form", mode:null, chantier:"", date:"", appart:"", nom:"", reserves:"", obs:"", locataire:"", sig:null };
 function qIsoToday(){ const d=new Date(), p=n=>String(n).padStart(2,"0"); return d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate()); }
 function qOpen(){
   quitus.open = true; quitus.step = "form"; quitus.mode = null; quitus.sig = null;
@@ -13,21 +13,21 @@ function qOpen(){
 }
 function qClose(){ quitus.open = false; render(); }
 function qSet(k,v){ quitus[k]=v; }
-function qReset(){ Object.assign(quitus,{step:"form",mode:null,chantier:"",date:qIsoToday(),appart:"",nom:"",reserves:"",locataire:"",sig:null}); window.scrollTo(0,0); render(); }
+function qReset(){ Object.assign(quitus,{step:"form",mode:null,chantier:"",date:qIsoToday(),appart:"",nom:"",reserves:"",obs:"",locataire:"",sig:null}); window.scrollTo(0,0); render(); }
 
 function qFileName(){
   const clean = s=>String(s||"").replace(/[\\/:*?"<>|]+/g,"-").replace(/\s+/g," ").trim();
   return [ "Quitus levée de réserves", clean(quitus.chantier), clean(quitus.appart) ].filter(Boolean).join(" ") + (quitus.mode==="signed"?" signé":"");
 }
 function qPdf(signed){
-  const { jsPDF } = window.jspdf; const pdf = new jsPDF({ unit:"mm", format:"a4", compress:true }); const D = new Doc(pdf); D.showFooter = true; D.newPage();
+  const { jsPDF } = window.jspdf; const pdf = new jsPDF({ unit:"mm", format:"a4", compress:true }); const D = new Doc(pdf); D.showFooter = true; D.band = false; D.newPage();
   const p = pdf, W = D.pageW, m = D.margin, cw = D.contentW;
   try{ p.addImage(LOGO_B64,"PNG",W/2-14,D.y+4,28,28); }catch(e){}
   let y = D.y + 46;
   p.setFont("helvetica","bold"); p.setFontSize(20); p.setTextColor(30,30,30); p.text("Quitus de levée de réserves", W/2, y, {align:"center"});
   y += 20;
   const dt = dateFr(quitus.date);
-  [["Chantier :", quitus.chantier],["Date :", dt],["Appartement :", quitus.appart]].forEach(([l,v])=>{
+  [["Chantier :", quitus.chantier],["Date :", dt],["Lieu :", quitus.appart]].forEach(([l,v])=>{
     p.setFont("helvetica","bold"); p.setFontSize(12); p.text(l, m, y);
     p.setFont("helvetica","normal"); p.text(String(v||""), m+p.getTextWidth(l)+3, y); y += 8;
   });
@@ -47,8 +47,24 @@ function qPdf(signed){
   p.text("Nom du locataire : ", m, y);
   const lw = p.getTextWidth("Nom du locataire : ");
   p.setFont("helvetica","normal"); p.text(nom, m+lw, y);
-  y += 12; p.setFont("helvetica","italic"); p.text("Signature :", m, y);
-  if(signed && quitus.sig) pdfFitImage(p, quitus.sig, m+28, y-8, 70, 30);
+  /* observations du locataire */
+  y += 11; p.setFont("helvetica","italic"); p.setFontSize(13); p.text("Observations éventuelles :", m, y);
+  p.setFont("helvetica","normal"); p.setFontSize(12);
+  const ob = String(quitus.obs||"").trim();
+  if(signed){
+    y += 7; const ol = p.splitTextToSize(ob || "Aucune.", cw); p.text(ol, m, y); y += (ol.length-1)*6;
+  } else {
+    p.setDrawColor(150); p.setLineWidth(0.2); y += 8; p.line(m, y, W-m, y); y += 9; p.line(m, y, W-m, y);
+  }
+  y += 14; p.setFont("helvetica","italic"); p.setFontSize(13); p.text("Signature :", m, y);
+  p.setFont("helvetica","normal"); p.setFontSize(12);
+  if(signed && quitus.sig){
+    pdfFitImage(p, quitus.sig, m+28, y-8, 70, 30);
+    const at = (typeof SIG_AT!=="undefined") ? SIG_AT[quitus.sig] : null;
+    p.text("Signé le "+(at? (at.d+" à "+at.h) : dt), m+104, y+2);
+  } else if(!signed){
+    p.text("Date : "+dt, m+104, y);
+  }
   return pdf.output("blob");
 }
 function qGenerate(signed){
@@ -67,7 +83,7 @@ async function qShare(){
   dlPdf(); location.href="mailto:?subject="+encodeURIComponent(name)+"&body="+encodeURIComponent("Bonjour,\n\nVeuillez trouver ci-joint : "+name+" (fichier téléchargé sur votre appareil, à joindre).\n\nCordialement,\n"+(dossier.cdtNom||""));
 }
 function qToPdf(){
-  const manque=[]; if(!quitus.chantier.trim()) manque.push("chantier"); if(!quitus.appart.trim()) manque.push("appartement"); if(!quitus.nom.trim()) manque.push("nom"); if(!quitus.reserves.trim()) manque.push("réserves");
+  const manque=[]; if(!quitus.chantier.trim()) manque.push("chantier"); if(!quitus.appart.trim()) manque.push("lieu"); if(!quitus.nom.trim()) manque.push("nom"); if(!quitus.reserves.trim()) manque.push("réserves");
   if(manque.length && !confirm("Il manque : "+manque.join(", ")+". Continuer quand même ?")) return;
   quitus.step="choice"; window.scrollTo(0,0); render();
 }
@@ -93,7 +109,7 @@ function renderQuitus(){
     return '<div class="card"><h2>Quitus de levée de réserves</h2>'
       + '<div class="field"><label>Chantier</label><input type="text" value="'+esc(q.chantier)+'" oninput="qSet(\'chantier\',this.value)"></div>'
       + '<div class="grid2"><div class="field"><label>Date</label><input type="date" value="'+esc(q.date)+'" oninput="qSet(\'date\',this.value)"></div>'
-      + '<div class="field"><label>Appartement</label><input type="text" value="'+esc(q.appart)+'" oninput="qSet(\'appart\',this.value)"></div></div>'
+      + '<div class="field"><label>Lieu / localisation</label><input type="text" placeholder="ex. Appt 83023, cage B, toiture" value="'+esc(q.appart)+'" oninput="qSet(\'appart\',this.value)"></div></div>'
       + '<div class="field"><label>Nom du soussigné (locataire)</label><input type="text" autocomplete="name" value="'+esc(q.nom)+'" oninput="qSet(\'nom\',this.value)"></div>'
       + '<div class="field"><label>Réserves levées (une par ligne)</label><textarea rows="5" placeholder="ex. FSD 033683 : reprise peinture escalier" oninput="qSet(\'reserves\',this.value)">'+esc(q.reserves)+'</textarea></div>'
       + '<div class="row-actions"><button class="btn secondary" onclick="qClose()">← Retour</button><button class="btn" onclick="qToPdf()">Continuer</button></div></div>';
@@ -106,7 +122,9 @@ function renderQuitus(){
   }
   if(q.step==="sign"){
     return '<div class="card"><h2>Signature du locataire</h2><div id="pv" class="pv"></div>'
-      + '<label style="margin-top:12px;display:block;">Signature de '+esc(q.nom||"le locataire")+' (au doigt)</label><canvas class="sigbox" id="qsig"></canvas>'
+      + '<div class="field" style="margin-top:12px;"><label>Nom du signataire</label><input type="text" autocomplete="name" value="'+esc(q.nom)+'" oninput="qSet(\'nom\',this.value)"></div>'
+      + '<div class="field"><label>Observations éventuelles</label><textarea rows="3" placeholder="Laisser vide s\'il n\'y en a pas" oninput="qSet(\'obs\',this.value)">'+esc(q.obs)+'</textarea></div>'
+      + '<label style="display:block;">Signature (au doigt)</label><canvas class="sigbox" id="qsig"></canvas>'
       + '<div class="sig-actions"><button class="btn ghost" onclick="signPadClear(\'qsig\',v=>{quitus.sig=v;document.getElementById(\'qsig_ok\').textContent=\'\'})">Effacer</button><span class="signed" id="qsig_ok">'+(q.sig?"Signature enregistrée":"")+'</span></div>'
       + '<div class="row-actions"><button class="btn secondary" onclick="quitus.step=\'choice\';render()">← Retour</button><button class="btn" onclick="qSave()">Enregistrer le PDF signé</button></div></div>';
   }
@@ -119,7 +137,7 @@ const QICO = '<svg viewBox="0 0 24 24"><path d="M9 4h6v3H9z"/><path d="M8 5.5H6.
 function qTick(c){ quitus.selected = c; if(c){ Object.keys(dossier.docs).forEach(k=>{ dossier.docs[k] = false; }); } render(); }
 renderStepSelect = function(){
   let h = _qSelect();
-  const tile = '<label class="tile'+(quitus.selected?' sel':'')+'"><input type="checkbox" '+(quitus.selected?'checked':'')+' onchange="qTick(this.checked)"><span class="tile-ico">'+QICO+'</span><span class="tile-txt"><b>Quitus de levée de réserves</b><small>Quitus à faire signer au locataire : chantier, appartement, réserves levées.</small></span><span class="tile-chk"></span></label>';
+  const tile = '<label class="tile'+(quitus.selected?' sel':'')+'"><input type="checkbox" '+(quitus.selected?'checked':'')+' onchange="qTick(this.checked)"><span class="tile-ico">'+QICO+'</span><span class="tile-txt"><b>Quitus de levée de réserves</b><small>Quitus à faire signer au locataire : chantier, lieu, réserves levées.</small></span><span class="tile-chk"></span></label>';
   const i = h.lastIndexOf("</label>")+8; h = h.slice(0,i)+tile+h.slice(i);
   if(quitus.selected){
     h = h.replace(/<div class="error-msg"[^>]*>Cochez au moins un document[^<]*<\/div>/, "").replace(' disabled onclick="goNext()"',' onclick="qOpen()"').replace(' onclick="goNext()"',' onclick="qOpen()"');

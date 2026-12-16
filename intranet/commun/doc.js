@@ -11,7 +11,7 @@ class Doc{
     try{ const f=p.getFont(); keep={ name:f.fontName, style:f.fontStyle, size:p.getFontSize(), color:p.getTextColor() }; }catch(e){}
     if(this.pageNum>0) this.pdf.addPage();
     this.pageNum++; this.y = this.margin;
-    p.setFillColor(234,79,0); p.rect(0, 0, 3, this.pageH, "F");
+    if(this.band!==false){ p.setFillColor(234,79,0); p.rect(0, 0, 3, this.pageH, "F"); }
     if(this.showFooter!==false) this.footer();
     // le pied de page change police, taille et couleur : on les remet comme avant le saut de page
     if(keep){ try{ p.setFont(keep.name, keep.style); p.setFontSize(keep.size); p.setTextColor(keep.color); }catch(e){} }
@@ -196,7 +196,8 @@ class Doc{
       if(q){ const nm=splitNom(q.nom); p.setFont("helvetica","normal"); p.setFontSize(SZ.body); p.setTextColor(30,30,30);
         p.text(String(nm.prenom), this.margin+3, this.y+rowH/2+1.4); p.text(String(nm.nom), this.margin+colW[0]+3, this.y+rowH/2+1.4);
         p.text(p.splitTextToSize(String(q.entreprise||""), colW[3]-4)[0]||"", this.margin+colW[0]+colW[1]+colW[2]+3, this.y+rowH/2+1.4);
-        if(q.sig) pdfFitImage(p, q.sig, this.margin+colW[0]+colW[1]+2, this.y+0.6, colW[2]-4, rowH-1.2); }
+        if(q.sig){ pdfFitImage(p, q.sig, this.margin+colW[0]+colW[1]+2, this.y+0.6, colW[2]-14, rowH-1.2);
+          const a=SIG_AT[q.sig]; if(a){ p.setFont("helvetica","normal"); p.setFontSize(6.5); p.setTextColor(90,90,90); p.text(a.h, this.margin+colW[0]+colW[1]+colW[2]-2, this.y+rowH-1.6, {align:"right"}); p.setTextColor(30,30,30); } } }
       this.y += rowH;
     }
   }

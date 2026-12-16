@@ -595,7 +595,6 @@ function toggleMetier(id, metierId, checked){
   if(checked){
     if(!st.metiers.includes(metierId)) st.metiers.push(metierId);
     const m = CONFIG.corpsDeMetier.find(x=>x.id===metierId);
-    if(m) (m.risques||[]).forEach(r=>{ if(RISQUES_FICHE.includes(r) && !st.risques.includes(r)) st.risques.push(r); });
   } else {
     st.metiers = st.metiers.filter(x=>x!==metierId);
   }
@@ -1260,6 +1259,8 @@ function stField(id,label,key,value,type){
   return '<div class="field"><label>'+esc(label)+'</label><input type="'+type+'" value="'+esc(value)+'" oninput="updateST(\''+id+'\',\''+key+'\',this.value)"></div>';
 }
 
+function autosizeAll(){ document.querySelectorAll("main textarea").forEach(t=>{ t.style.height="auto"; t.style.height=Math.max(64,t.scrollHeight+6)+"px"; }); }
+document.addEventListener("input", e=>{ const t=e.target; if(t&&t.tagName==="TEXTAREA"&&t.closest("main")){ t.style.height="auto"; t.style.height=Math.max(64,t.scrollHeight+6)+"px"; } });
 function previewField(id,label,key,value){
   return '<div class="field"><label>'+esc(label)+'</label><textarea rows="3" oninput="updatePreviewField(\''+id+'\',\''+key+'\',this.value)">'+esc(value)+'</textarea></div>';
 }

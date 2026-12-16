@@ -1,3 +1,7 @@
+/* Heure de chaque signature : clé = image de la signature */
+const SIG_AT = {};
+function sigStamp(){ const d=new Date(), p=n=>String(n).padStart(2,"0"); return { d:p(d.getDate())+"/"+p(d.getMonth()+1)+"/"+d.getFullYear(), h:p(d.getHours())+":"+p(d.getMinutes()) }; }
+function sigAtText(img){ const a=img&&SIG_AT[img]; return a? (a.d+" à "+a.h) : ""; }
 /* Zone de signature au doigt (canvas) — réutilisable par toute appli.
    signPadInit(id, valeurInitiale, onChange) : branche le dessin sur <canvas id="...">.
    onChange(dataUrl) est appelé à la fin de chaque trait ; signPadClear(id, onChange) efface. */
@@ -13,7 +17,7 @@ function signPadInit(id, initial, onChange){
   cv.onpointermove = e=>{ if(!drawing) return; const p=pos(e); g.beginPath(); g.moveTo(last.x,last.y); g.lineTo(p.x,p.y); g.stroke(); last=p; e.preventDefault(); };
   const end = ()=>{ if(!drawing) return; drawing=false;
     const tc=document.createElement("canvas"); tc.width=560; tc.height=Math.round(560*cv.height/cv.width);
-    tc.getContext("2d").drawImage(cv,0,0,tc.width,tc.height); onChange(tc.toDataURL("image/png")); };
+    tc.getContext("2d").drawImage(cv,0,0,tc.width,tc.height); const u=tc.toDataURL("image/png"); SIG_AT[u]=sigStamp(); onChange(u); };
   cv.onpointerup=end; cv.onpointercancel=end; cv.onpointerleave=end;
 }
 function signPadClear(id, onChange){

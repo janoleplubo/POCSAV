@@ -1,4 +1,4 @@
-const APP_VERSION = "88";
+const APP_VERSION = "89";
 function defaultConfig(){
   return {
     accessCode: "2104",
@@ -135,7 +135,7 @@ function defaultConfig(){
       {"id": "sav_peinture", "nom": "SAV – Reprise enduits et peinture", "nature": "Remise en état esthétique des supports dégradés après infiltration : enduits et revêtements de peinture\nReprise des enduits, ponçage, impression, peinture de finition\nPose de plinthes blanches", "utilises": "Spatules, grattoirs, couteaux à enduire\nBrosses métalliques et abrasifs\nAspirateur ou balayette\nEnduit de rebouchage / lissage (prêt à l'emploi ou équivalent)\nPeinture de finition (mat, velours ou satin selon l'existant)\nRouleaux, pinceaux, bacs à peinture\nPlinthes blanches\nProtections de sols et mobiliers (bâches, adhésifs)", "produits": "XXXX", "outillage": "XXXX", "risquesTexte": "## À compléter\n- XXXX\n## Sécurité collective (à mettre en place)\n- Rubalise", "etapes": ["Protéger les sols, menuiseries, équipements et mobiliers situés à proximité des zones d'intervention, y compris les parties communes (zones circulables).", "Gratter et purger les éléments dégradés pour éliminer toutes les peintures cloquées, écaillées ou non adhérentes, jusqu'à obtenir un support sain, sec et cohérent.", "Éliminer poussières, laitances et débris par soufflage ou aspiration.", "Reconstituer les supports avec un enduit de rebouchage sur les zones purgées, puis laisser sécher selon les préconisations du fabricant.", "Appliquer un enduit de lissage pour obtenir une surface plane et homogène, puis poncer soigneusement après séchage.", "Appliquer une couche d'impression et une couche de finition générale pour uniformiser les fonds et assurer une bonne adhérence des finitions.", "Nettoyer le chantier et évacuer les protections en fin d'intervention."], "epi": [], "risques": [], "auto": true},
       {"id": "sav_faience", "nom": "SAV – Pose de faïence murale", "nature": "Pose de carreaux de faïence muraux intérieurs, en local sec ou humide\nRéalisation des joints\nFinitions et nettoyage", "utilises": "Carreaux de faïence\nColle C1 ou C2S selon le local et le type de carreaux\nMortier-joint adapté (hydrofuge en local humide)\nPrimaire si le support est poreux\nCroisillons, règle, niveau\nÉponge", "produits": "XXXX", "outillage": "XXXX", "risquesTexte": "## À compléter\n- XXXX\n## Sécurité collective (à mettre en place)\n- Rubalise", "etapes": ["Préparation du support : nettoyer le mur (dépoussiérage, grattage si besoin) et appliquer un primaire si le support est poreux.", "Calepinage et traçage : définir l'alignement horizontal et vertical, prévoir des coupes symétriques aux extrémités.", "Pose des carreaux : colle C1 ou C2S selon le local ; double encollage pour les carreaux de 30 × 30 cm et plus ou en zone humide ; croisillons pour la régularité des joints ; contrôle permanent de l'aplomb et de la planéité.", "Joints : attendre le séchage de la colle (24 h), appliquer le mortier-joint adapté (hydrofuge en local humide), nettoyer à l'éponge humide.", "Réception et nettoyage : vérifier l'alignement, la régularité des joints et des coupes ; nettoyage final et remise en état du chantier."], "epi": [], "risques": [], "auto": true},
       {"id": "sav_voile", "nom": "SAV – Venue d'eau dans un voile béton en sous-sol", "nature": "Colmatage / rebouchage des venues d'eau\nReprofilage de la zone béton\nÉtanchéité complémentaire", "utilises": "Sika® Plug : mortier à prise ultra-rapide\nSika® MonoTop-412 : mortier de reprofilage\nSikaTop® Seal-107 : revêtement d'imperméabilisation", "produits": "XXXX", "outillage": "XXXX", "risquesTexte": "## À compléter\n- XXXX\n## Sécurité collective (à mettre en place)\n- Rubalise\n- Barrière de police", "etapes": ["Repérer la fuite et délimiter précisément la zone humide.", "Piquer localement (3 à 5 cm) pour l'ancrage du mortier.", "Nettoyer et humidifier le support (sans ruissellement).", "Préparer le produit selon la notice (petites quantités, pâte ferme).", "Appliquer immédiatement et maintenir sous pression manuelle 2 à 3 min.", "Vérifier l'étanchéité, reprendre si nécessaire.", "Reprofiler la zone avec un mortier étanche.", "Appliquer une protection d'imperméabilisation."], "epi": [], "risques": [], "auto": true},
-      {"id": "sav_fissure", "nom": "SAV – Traitement de fissure et étanchéité", "nature": "Colmatage / rebouchage\nReprofilage de la zone béton\nÉtanchéité complémentaire", "utilises": "Sika® Plug ou équivalent : mortier à prise rapide\nFlashing Alezan : résine d'étanchéité\nPinceau / rouleau\nCREPI SEAL maelstrom ou équivalent : joint mastic\nMeuleuse\nProtection usuelle (meuleuse)", "produits": "Sika® Plug ou équivalent : mortier à prise rapide\nFlashing Alezan : résine d'étanchéité\nCREPI SEAL maelstrom ou équivalent : joint mastic", "outillage": "Meuleuse avec sa protection usuelle", "risquesTexte": "## Ventilation\n- Ventiler la zone d'intervention si elle n'est pas à l'air libre.\n## Sécurité collective (à mettre en place)\n- Barrière de police\n- Rubalise\n## Formation requise\n- Port du harnais\n## Protection\n- Vêtements imperméables en cas de projections.", "etapes": ["Décaper les fissures sur toute leur longueur, y compris au pied de l'édicule si nécessaire.", "Ouvrir légèrement la fissure (largeur 5 à 10 mm).", "Éliminer poussières, laitances et débris par soufflage ou aspiration.", "Si l'étanchéité est en place sur la zone fissurée, la déposer localement pour réfection / traitement.", "Remplir la fissure avec du mastic polyuréthane et un fond de joint.", "Reboucher à l'enduit.", "Lisser en surface pour obtenir une zone propre et régulière.", "Reprendre les relevés d'étanchéité si besoin et les joints des solins au pourtour des édicules."], "epi": ["gants", "lunettes", "masque"], "risques": [], "auto": true}
+      {"id": "sav_fissure", "nom": "SAV – Traitement de fissure", "nature": "Colmatage / rebouchage\nReprofilage de la zone béton\nÉtanchéité complémentaire", "utilises": "Sika® Plug ou équivalent : mortier à prise rapide\nFlashing Alezan : résine d'étanchéité\nPinceau / rouleau\nCREPI SEAL maelstrom ou équivalent : joint mastic\nMeuleuse\nProtection usuelle (meuleuse)", "produits": "Sika® Plug ou équivalent : mortier à prise rapide\nFlashing Alezan : résine d'étanchéité\nCREPI SEAL maelstrom ou équivalent : joint mastic", "outillage": "Meuleuse avec sa protection usuelle", "risquesTexte": "## Ventilation\n- Ventiler la zone d'intervention si elle n'est pas à l'air libre.\n## Sécurité collective (à mettre en place)\n- Barrière de police\n- Rubalise\n## Formation requise\n- Port du harnais\n## Protection\n- Vêtements imperméables en cas de projections.", "etapes": ["Décaper les fissures sur toute leur longueur, y compris au pied de l'édicule si nécessaire.", "Ouvrir légèrement la fissure (largeur 5 à 10 mm).", "Éliminer poussières, laitances et débris par soufflage ou aspiration.", "Si l'étanchéité est en place sur la zone fissurée, la déposer localement pour réfection / traitement.", "Remplir la fissure avec du mastic polyuréthane et un fond de joint.", "Reboucher à l'enduit.", "Lisser en surface pour obtenir une zone propre et régulière.", "Reprendre les relevés d'étanchéité si besoin et les joints des solins au pourtour des édicules."], "epi": ["gants", "lunettes", "masque"], "risques": [], "auto": true}
     ],
     socleQuartHeure: [],
     textes: {
@@ -171,7 +171,7 @@ function makeDossier(){
   return {
     docs:{ fiche:true, quartHeure:true, affichages:true, urgence:true, materiel:false },
     siteIntervention: DEFAULT_SITE_INTERVENTION,
-    affaire:"", nomChantier:"", adresse:"", cdtNom:"", codeAcces:"", dateDebut:defaultStartDate(), dateFin:"", nbZones:1,
+    affaire:"", nomChantier:"", adresse:"", cdtNom:"", codeAcces:"", dateDebut:defaultStartDate(), dateFin:"", nbZones:1, refExpert:"", refDO:"",
     sousTraitants:[ makeSousTraitant() ],
     quartHeure:{ presentateur:"", supportPar:"", themesText:"", groupe:"", sig:"", siteLine:"" },
     risquesSpec:{ amiante:false, plomb:false, coactivite:false, chaleur:false, elecNonConsigne:false, gazAlimente:false, siteOccupe:false }
@@ -269,6 +269,8 @@ function renderFicheIntervention(D, st, index){
   D.keyValue("Chantier", dossier.nomChantier);
   D.keyValue("Affaire / Code", dossier.affaire);
   D.keyValue("Adresse du site", dossier.adresse);
+  if((dossier.refExpert||"").trim()) D.keyValue("Réf. expert", dossier.refExpert.trim());
+  if((dossier.refDO||"").trim()) D.keyValue("Réf. DO", dossier.refDO.trim());
   D.keyValue("Conducteur de travaux / Responsable Paris Ouest", dossier.cdtNom);
   if(st.type==="compagnon"){ D.keyValue("Intervenant", "Paris Ouest Construction (compagnons)"); }
   else { D.keyValue("Entreprise sous-traitante", st.entreprise);
@@ -353,8 +355,8 @@ function renderFicheIntervention(D, st, index){
       if(pdfWithSigs && sigImg) pdfFitImage(p, sigImg, x+1, y+3, colW-2, 22);
       return y+28;
     };
-    const ya = bloc(x0, "L'ENTREPRISE, POUR SES COMPAGNONS", [["Entreprise", st.entreprise||"—"],["Nom", pdfWithSigs?(st.sigNom||""):""],["Date", pdfWithSigs?sigToday():""]], st.sigEnt);
-    const yb = bloc(x1, "LE CONDUCTEUR DE TRAVAUX", [["Société", "Paris Ouest Construction"],["Nom", dossier.cdtNom||""],["Date", pdfWithSigs?sigToday():""]], dossier.sigCdt);
+    const ya = bloc(x0, "L'ENTREPRISE, POUR SES COMPAGNONS", [["Entreprise", st.entreprise||"—"],["Nom", pdfWithSigs?(st.sigNom||""):""],["Date", pdfWithSigs?(sigAtText(st.sigEnt)||sigToday()):""]], st.sigEnt);
+    const yb = bloc(x1, "LE CONDUCTEUR DE TRAVAUX", [["Société", "Paris Ouest Construction"],["Nom", dossier.cdtNom||""],["Date", pdfWithSigs?(sigAtText(dossier.sigCdt)||sigToday()):""]], dossier.sigCdt);
     D.y = Math.max(ya,yb);
   }
 }
@@ -525,6 +527,10 @@ function renderStep1(){
   h += field("Conducteur de travaux (votre nom)", dossier.cdtNom, "cdtNom", "ex. Jean Bourdel");
   if(adresseVisible()){
     h += field("Adresse du site d'intervention", dossier.adresse, "adresse", "ex. 12 rue de la Résidence, 75015 Paris");
+  }
+  if(dossier.docs.fiche){
+    h += '<div style="margin:6px 0 10px 14px;padding:8px 12px 2px;border-left:3px solid #1b5fa8;background:#f3f7fb;"><div class="small-note" style="margin:0 0 6px;font-weight:700;color:#1b5fa8;">SAV uniquement (rien d\'imprimé si vide)</div><div class="grid2">'
+      + field("Réf. expert", dossier.refExpert, "refExpert", "") + field("Réf. DO", dossier.refDO, "refDO", "") + '</div></div>';
   }
   if(dossier.docs.fiche){
     h += '<div class="grid3">';
@@ -759,12 +765,13 @@ function render(){
     if(currentStep==="pdf") html += renderStep4();
     if(currentStep==="materiel") html += renderStepMateriel();
     html += '</main>';
-    html += '<div class="footer-note">Paris Ouest Construction — outil interne créé par Jean Bourdel. Ne pas diffuser en dehors de l\'entreprise. <span style="opacity:.7">Version '+APP_VERSION+' · web et mobile · 14/12/2026</span></div>';
+    html += '<div class="footer-note">Paris Ouest Construction — outil interne créé par Jean Bourdel. Ne pas diffuser en dehors de l\'entreprise. <span style="opacity:.7">Version '+APP_VERSION+' · web et mobile · 16/12/2026</span></div>';
   }
   app.innerHTML = html;
   if(currentStep!=="pdf"){ signMode = false; pdfReady = false; }
   if(currentStep==="pdf" && pdfReady && !signMode && lastPdfBlob) pdfShowPages(lastPdfBlob, lastPdfUrl, [{boxId:"pvfinal", from:1, to:999}]);
   if(signMode && currentStep==="pdf") initSignatures();
+  if(unlocked && !settingsOpen) autosizeAll();
 }
 
 /* =========================================================================
