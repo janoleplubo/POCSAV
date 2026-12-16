@@ -69,9 +69,9 @@ function qPdfA(signed){
   p.setFont("helvetica","normal"); p.setFontSize(7.5); p.setTextColor(50,50,50);
   ["ENTREPRISE GÉNÉRALE DE BÂTIMENT DEPUIS 1945","TRAVAUX NEUFS - RÉHABILITATION - MAINTENANCE","RESTAURATION DE MONUMENTS HISTORIQUES"].forEach((t,i)=>p.text(t, hx, hy+11.5+i*3.97));
   p.setFont("helvetica","bold"); p.setFontSize(7.9); p.setTextColor(20,20,20); p.text("78, Bd Saint-Marcel 75005 PARIS - Tél : 01 69 74 14 22", hx, hy+24.8);
-  let y = hy + hh + 22;
+  let y = hy + hh + 28;
   p.setFont("helvetica","bold"); p.setFontSize(22.5); p.setTextColor(206,104,58); p.text("Quitus de levée de réserves", W/2, y, {align:"center"});
-  p.setTextColor(30,30,30); y += 18;
+  p.setTextColor(30,30,30); y += 24;
   /* bloc d'informations, dans un cadre léger */
   const infos = [["Chantier", quitus.chantier],["Date", o.dt],["Lieu", quitus.appart]];
   const refs = [o.rex?["Réf. expert", o.rex]:null, o.rdo?["Réf. DO", o.rdo]:null];
@@ -88,7 +88,7 @@ function qPdfA(signed){
     if(r){ p.setFont("helvetica","bold"); p.text(r[0], xr, y); p.text(":", colR, y); p.setFont("helvetica","normal"); p.text(r[1], colR+4, y); }
     y += 6.2;
   });
-  y += 20;
+  y += 14;
   p.setFontSize(13); p.setFont("helvetica","normal");
   const intro = "Je, soussigné(e) "+(o.nom||"……………………………………")+", certifie que les réserves suivantes ont bien été levées :";
   const il = p.splitTextToSize(intro, cw); p.text(il, m, y); y += il.length*6.6 + 4;
@@ -100,12 +100,12 @@ function qPdfA(signed){
     p.text("-", m+1, y); p.text(ls, m+6, y); y += ls.length*6 + 3.4;
   });
   /* bloc de fin gardé d'un seul tenant : observations, puis signature à droite */
-  y = qEnsure(D, y+16, 80);
+  y = qEnsure(D, y+10, 80);
   p.setFont("helvetica","bold"); p.setFontSize(12); p.text("Observations éventuelles :", m, y);
   p.setFont("helvetica","normal");
   if(signed){ y += 7; const ol = p.splitTextToSize(o.ob || "SO", cw); p.text(ol, m, y); y += (ol.length-1)*6; }
   else { y += 8; qDots(p, m, y, cw); y += 8; qDots(p, m, y, cw); }
-  y += 20;
+  y += 25;
   const sx = W/2 + 8;
   p.setFont("helvetica","bold"); const w1 = p.getTextWidth("Nom du signataire :"); p.text("Nom du signataire :", sx, y); p.setFont("helvetica","normal"); p.text(o.nom, sx+w1+3, y);
   y += 9; p.setFont("helvetica","bold");
