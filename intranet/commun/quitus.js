@@ -28,12 +28,17 @@ function qPdf(signed){
   p.setFont("helvetica","bold"); p.setFontSize(20); p.setTextColor(30,30,30); p.text("Quitus de levée de réserves", W/2, y, {align:"center"});
   y += 20;
   const dt = dateFr(quitus.date);
-  const infos = [["Chantier :", quitus.chantier],["Date :", dt],["Lieu :", quitus.appart], ...((quitus.refExpert||"").trim()?[["Réf. expert :", quitus.refExpert.trim()]]:[]), ...((quitus.refDO||"").trim()?[["Réf. DO :", quitus.refDO.trim()]]:[])];
+  const infos = [["Chantier :", quitus.chantier],["Date :", dt],["Lieu :", quitus.appart]];
+  const rex = (quitus.refExpert||"").trim(), rdo = (quitus.refDO||"").trim();
+  const refs = [rex?["Réf. expert : ", rex]:null, rdo?["Réf. DO : ", rdo]:null];   /* à droite, sur les lignes Chantier et Date */
   p.setFont("helvetica","bold"); p.setFontSize(12);
-  const vx = m + Math.max(...infos.map(([l])=>p.getTextWidth(l))) + 4;   /* valeurs alignées à gauche, en colonne */
-  infos.forEach(([l,v])=>{
+  const vx = m + Math.max(...infos.map(([l])=>p.getTextWidth(l))) + 4;
+  infos.forEach(([l,v],i)=>{
     p.setFont("helvetica","bold"); p.setFontSize(12); p.text(l, m, y);
-    p.setFont("helvetica","normal"); p.text(String(v||""), vx, y); y += 8;
+    p.setFont("helvetica","normal"); p.text(String(v||""), vx, y);
+    const r = refs[i];
+    if(r){ const tv = p.getTextWidth(r[1]); p.text(r[1], W-m, y, {align:"right"}); p.setFont("helvetica","bold"); p.text(r[0], W-m-tv, y, {align:"right"}); }
+    y += 8;
   });
   y += 8;
   p.setFontSize(13); p.setFont("helvetica","normal");
