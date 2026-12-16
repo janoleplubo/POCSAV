@@ -15,15 +15,15 @@ async function lienDecode(t){
   return JSON.parse(new TextDecoder().decode(bytes));
 }
 async function lienMake(payload){ return location.origin + location.pathname + LIEN_PREFIX + await lienEncode(payload); }
-async function lienSend(payload, titre){
+async function lienSend(payload, titre, msg){
   let url; try{ url = await lienMake(payload); }catch(e){ alert("Impossible de créer le lien : "+e.message); return; }
   if(url.length>30000 && !confirm("Ce lien est très long ("+url.length+" caractères) : il risque d'être coupé par certaines messageries. Continuer ?")) return;
-  try{ if(navigator.share){ await navigator.share({title:titre, text:titre+" — ouvrir pour signer", url}); return; } }catch(e){ if(e&&e.name==="AbortError") return; }
-  try{ await navigator.clipboard.writeText(url); alert("Lien copié. Collez-le dans un mail ou un message."); }
-  catch(e){ prompt("Copiez ce lien :", url); }
+  try{ if(navigator.share){ await navigator.share({title:titre, text:msg||(titre+" — ouvrir pour signer"), url}); return; } }catch(e){ if(e&&e.name==="AbortError") return; }
+  try{ await navigator.clipboard.writeText((msg?msg+"\n":"")+url); alert("Message et lien copiés. Collez-les dans un mail ou un message."); }
+  catch(e){ prompt("Copiez ce message :", (msg?msg+"\n":"")+url); }
 }
 /* envoi du quitus  */
-function lienQuitus(){ const q=quitus; return lienSend({v:1, t:"q", q:{chantier:q.chantier,date:q.date,appart:q.appart,nom:q.nom,reserves:q.reserves,refExpert:q.refExpert,refDO:q.refDO,obs:q.obs}}, "Quitus à signer "+(q.chantier||"")); }
+function lienQuitus(){ const q=quitus; return lienSend({v:1, t:"q", q:{chantier:q.chantier,date:q.date,appart:q.appart,nom:q.nom,reserves:q.reserves,refExpert:q.refExpert,refDO:q.refDO,obs:q.obs}}, "Quitus à signer "+(q.chantier||""), "Bonjour, voici le quitus du chantier "+[q.chantier,q.appart].filter(Boolean).join(", ")+", à faire signer. Merci !"); }
 /* ouverture d'un lien reçu */
 async function lienOpen(){
   if(!location.hash.startsWith(LIEN_PREFIX)) return;
