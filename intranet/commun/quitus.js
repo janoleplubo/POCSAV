@@ -55,8 +55,8 @@ function qPdf(signed){
     p.setDrawColor(150); p.setLineWidth(0.2); y += 8; p.line(m, y, W-m, y); y += 9; p.line(m, y, W-m, y);
   }
   y += 14; p.setFont("helvetica","italic"); p.setFontSize(13);
-  p.text("Nom : ", m, y); const lw = p.getTextWidth("Nom : "); p.setFont("helvetica","normal"); p.text(nom, m+lw, y);
-  y += 12; p.setFont("helvetica","italic"); p.text("Signature :", m, y);
+  p.text("Nom du locataire : ", m, y); const lw = p.getTextWidth("Nom du locataire : "); p.setFont("helvetica","normal"); p.text(nom, m+lw, y);
+  y += 8; p.setFont("helvetica","italic"); p.text("Signature :", m, y);
   p.setFont("helvetica","normal"); p.setFontSize(12);
   if(signed && quitus.sig){
     pdfFitImage(p, quitus.sig, m+28, y-8, 70, 30);
