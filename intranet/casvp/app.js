@@ -1,4 +1,4 @@
-const APP_VERSION = "93";
+const APP_VERSION = "94";
 function defaultConfig(){
   return {
     accessCode: "2104",
@@ -657,6 +657,7 @@ function renderStep4(){
     h += '<div class="success-banner">'+esc(lastPdfFilename)+(pdfWithSigs?'<br>Avec signatures':'')+'</div>';
     h += '<button class="btn" style="width:100%;margin:6px 0 10px;" onclick="sharePdf()">✉ Partager par mail</button>';
     h += '<button class="btn secondary" style="width:100%;margin-bottom:10px;" onclick="dlPdf()">⬇ Télécharger</button>';
+    h += '<button class="btn secondary" style="width:100%;margin-bottom:10px;" onclick="lienDossier()">🔗 Envoyer un lien à faire signer</button>';
     h += '<button class="btn secondary" style="width:100%;" onclick="startSigning()">✍ '+(pdfWithSigs?'Modifier les signatures':'Ajouter les signatures')+'</button>';
     if(pdfWithSigs) h += '<button class="btn ghost" style="width:100%;margin-top:6px;" onclick="generatePdf(false)">Retirer les signatures</button>';
     h += '<div id="pvfinal" class="pv" style="margin-top:12px;"></div>';
@@ -810,5 +811,5 @@ function init(){
   setupPWATags();
   snapshotDefaults();
   render();
-  loadSharedSettings();
+  loadSharedSettings().then(lienOpen, lienOpen);
 }

@@ -134,7 +134,7 @@ const STEP_LABELS = {
   select: "Documents", chantier: "Chantier", "sous-traitants": "Modes opératoires", apercu: "Aperçu", pdf: "PDF et signatures"
 };
 function activeStepKeys(){ return dossier.docs.fiche ? ["select","chantier","sous-traitants","apercu","pdf"] : ["select","chantier","apercu","pdf"]; }
-const SAV_VERSION = "V20";
+const SAV_VERSION = "V21";
 function computePreview(st){
   const metiers = CONFIG.corpsDeMetier.filter(m => st.metiers.includes(m.id));
   const natureM = metiers.filter(m=>m.nature);
@@ -838,5 +838,5 @@ function init(){
   setupPWATags();
   snapshotDefaults();
   render();
-  loadSharedSettings();
+  loadSharedSettings().then(lienOpen, lienOpen);
 }
