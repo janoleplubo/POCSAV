@@ -28,9 +28,12 @@ function qPdf(signed){
   p.setFont("helvetica","bold"); p.setFontSize(20); p.setTextColor(30,30,30); p.text("Quitus de levée de réserves", W/2, y, {align:"center"});
   y += 20;
   const dt = dateFr(quitus.date);
-  [["Chantier :", quitus.chantier],["Date :", dt],["Lieu :", quitus.appart], ...((quitus.refExpert||"").trim()?[["Réf. expert :", quitus.refExpert.trim()]]:[]), ...((quitus.refDO||"").trim()?[["Réf. DO :", quitus.refDO.trim()]]:[])].forEach(([l,v])=>{
+  const infos = [["Chantier :", quitus.chantier],["Date :", dt],["Lieu :", quitus.appart], ...((quitus.refExpert||"").trim()?[["Réf. expert :", quitus.refExpert.trim()]]:[]), ...((quitus.refDO||"").trim()?[["Réf. DO :", quitus.refDO.trim()]]:[])];
+  p.setFont("helvetica","bold"); p.setFontSize(12);
+  const vx = m + Math.max(...infos.map(([l])=>p.getTextWidth(l))) + 4;   /* valeurs alignées à gauche, en colonne */
+  infos.forEach(([l,v])=>{
     p.setFont("helvetica","bold"); p.setFontSize(12); p.text(l, m, y);
-    p.setFont("helvetica","normal"); p.text(String(v||""), m+p.getTextWidth(l)+3, y); y += 8;
+    p.setFont("helvetica","normal"); p.text(String(v||""), vx, y); y += 8;
   });
   y += 8;
   p.setFontSize(13); p.setFont("helvetica","normal");
@@ -54,16 +57,18 @@ function qPdf(signed){
     p.setDrawColor(150); p.setLineWidth(0.2); y += 8; p.line(m, y, W-m, y); y += 9; p.line(m, y, W-m, y);
   }
   y += 14; p.setFont("helvetica","italic"); p.setFontSize(13);
-  p.text("Nom du locataire : ", m, y); const lw = p.getTextWidth("Nom du locataire : "); p.setFont("helvetica","normal"); p.text(nom, m+lw, y);
-  y += 8; p.setFont("helvetica","italic"); p.text("Signature :", m, y);
-  p.setFont("helvetica","normal"); p.setFontSize(12);
+  p.text("Nom du signataire : ", m, y); const lw = p.getTextWidth("Nom du signataire : "); p.setFont("helvetica","normal"); p.text(nom, m+lw, y);
+  /* date / heure, entre le nom et la signature */
+  y += 9; p.setFont("helvetica","italic"); p.setFontSize(13);
   if(signed && quitus.sig){
-    pdfFitImage(p, quitus.sig, m+28, y-8, 70, 30);
     const at = (typeof SIG_AT!=="undefined") ? SIG_AT[quitus.sig] : null;
-    p.text("Signé le "+(at? (at.d+" à "+at.h) : dt), m+104, y+2);
-  } else if(!signed){
-    p.text("Date : "+dt+"   Heure : ........", m+104, y);
+    p.text("Signé le : ", m, y); const sw = p.getTextWidth("Signé le : "); p.setFont("helvetica","normal"); p.text(at ? (at.d+" à "+at.h) : dt, m+sw, y);
+  } else {
+    p.text("Date : ", m, y); const sw = p.getTextWidth("Date : "); p.setFont("helvetica","normal"); p.text(dt+"      Heure : ........", m+sw, y);
   }
+  y += 12; p.setFont("helvetica","italic"); p.setFontSize(13); p.text("Signature :", m, y);
+  p.setFont("helvetica","normal"); p.setFontSize(12);
+  if(signed && quitus.sig) pdfFitImage(p, quitus.sig, m+28, y-8, 70, 30);
   /* phrase de fin, en bas de page */
   p.setFont("helvetica","italic"); p.setFontSize(10); p.setTextColor(60,60,60);
   const fin = p.splitTextToSize("Sans nouvelle de votre part sous 15 jours à réception de la présente, nous considérerons que les travaux effectués ne donnent pas lieu à commentaire et vous donnent entière satisfaction.", cw);
