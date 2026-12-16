@@ -3,17 +3,19 @@
 /* Fonctions d'appoint si l'appli hôte ne les a pas (autre appli) */
 if(typeof dateFr==="undefined") window.dateFr = function(iso){ const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(iso||""); return m?(m[3]+"/"+m[2]+"/"+m[1]):(iso||""); };
 function qShowPdf(){ if(typeof pdfShowPages==="function") pdfShowPages(lastPdfBlob, lastPdfUrl, [{boxId:"pv", from:1, to:999}]); else showPdf(); }
-const quitus = { open:false, step:"form", mode:null, chantier:"", date:"", appart:"", nom:"", reserves:"", obs:"", locataire:"", sig:null };
+const quitus = { open:false, step:"form", mode:null, chantier:"", date:"", appart:"", nom:"", reserves:"", obs:"", refExpert:"", refDO:"", locataire:"", sig:null };
 function qIsoToday(){ const d=new Date(), p=n=>String(n).padStart(2,"0"); return d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate()); }
 function qOpen(){
   quitus.open = true; quitus.step = "form"; quitus.mode = null; quitus.sig = null;
   if(!quitus.date) quitus.date = qIsoToday();
+  if(!quitus.refExpert) quitus.refExpert = (dossier.refExpert||"");
+  if(!quitus.refDO) quitus.refDO = (dossier.refDO||"");
   if(!quitus.chantier) quitus.chantier = (dossier.affaire||"") || (dossier.nomChantier||"");
   window.scrollTo(0,0); render();
 }
 function qClose(){ quitus.open = false; render(); }
 function qSet(k,v){ quitus[k]=v; }
-function qReset(){ Object.assign(quitus,{step:"form",mode:null,chantier:"",date:qIsoToday(),appart:"",nom:"",reserves:"",obs:"",locataire:"",sig:null}); window.scrollTo(0,0); render(); }
+function qReset(){ Object.assign(quitus,{step:"form",mode:null,chantier:"",date:qIsoToday(),appart:"",nom:"",reserves:"",obs:"",refExpert:"",refDO:"",locataire:"",sig:null}); window.scrollTo(0,0); render(); }
 
 function qFileName(){
   const clean = s=>String(s||"").replace(/[\\/:*?"<>|]+/g,"-").replace(/\s+/g," ").trim();
@@ -27,7 +29,7 @@ function qPdf(signed){
   p.setFont("helvetica","bold"); p.setFontSize(20); p.setTextColor(30,30,30); p.text("Quitus de levée de réserves", W/2, y, {align:"center"});
   y += 20;
   const dt = dateFr(quitus.date);
-  [["Chantier :", quitus.chantier],["Date :", dt],["Lieu :", quitus.appart]].forEach(([l,v])=>{
+  [["Chantier :", quitus.chantier],["Date :", dt],["Lieu :", quitus.appart], ...((quitus.refExpert||"").trim()?[["Réf. expert :", quitus.refExpert.trim()]]:[]), ...((quitus.refDO||"").trim()?[["Réf. DO :", quitus.refDO.trim()]]:[])].forEach(([l,v])=>{
     p.setFont("helvetica","bold"); p.setFontSize(12); p.text(l, m, y);
     p.setFont("helvetica","normal"); p.text(String(v||""), m+p.getTextWidth(l)+3, y); y += 8;
   });
@@ -61,7 +63,7 @@ function qPdf(signed){
     const at = (typeof SIG_AT!=="undefined") ? SIG_AT[quitus.sig] : null;
     p.text("Signé le "+(at? (at.d+" à "+at.h) : dt), m+104, y+2);
   } else if(!signed){
-    p.text("Date : "+dt, m+104, y);
+    p.text("Date : "+dt+"   Heure : ........", m+104, y);
   }
   return pdf.output("blob");
 }
@@ -108,6 +110,7 @@ function renderQuitus(){
       + '<div class="field"><label>Chantier</label><input type="text" value="'+esc(q.chantier)+'" oninput="qSet(\'chantier\',this.value)"></div>'
       + '<div class="grid2"><div class="field"><label>Date</label><input type="date" value="'+esc(q.date)+'" oninput="qSet(\'date\',this.value)"></div>'
       + '<div class="field"><label>Lieu / localisation</label><input type="text" placeholder="ex. Appt 83023, cage B, toiture" value="'+esc(q.appart)+'" oninput="qSet(\'appart\',this.value)"></div></div>'
+      + '<div style="margin:6px 0 10px 14px;padding:8px 12px 2px;border-left:3px solid #1b5fa8;background:#f3f7fb;"><div class="small-note" style="margin:0 0 6px;font-weight:700;color:#1b5fa8;">SAV uniquement (rien d\'imprimé si vide)</div><div class="grid2"><div class="field"><label>Réf. expert</label><input type="text" value="'+esc(q.refExpert)+'" oninput="qSet(\'refExpert\',this.value)"></div><div class="field"><label>Réf. DO</label><input type="text" value="'+esc(q.refDO)+'" oninput="qSet(\'refDO\',this.value)"></div></div></div>'
       + '<div class="field"><label>Nom du soussigné (locataire)</label><input type="text" autocomplete="name" value="'+esc(q.nom)+'" oninput="qSet(\'nom\',this.value)"></div>'
       + '<div class="field"><label>Réserves levées (une par ligne)</label><textarea rows="5" placeholder="ex. FSD 033683 : reprise peinture escalier" oninput="qSet(\'reserves\',this.value)">'+esc(q.reserves)+'</textarea></div>'
       + '<div class="row-actions"><button class="btn secondary" onclick="qClose()">← Retour</button><button class="btn" onclick="qToPdf()">Continuer</button></div></div>';
