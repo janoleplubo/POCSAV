@@ -42,21 +42,19 @@ function qPdf(signed){
     if(!l){ p.setDrawColor(150); p.setLineWidth(0.2); p.line(m+6,y+2,W-m,y+2); y += 9; return; }
     const ls = p.splitTextToSize(l, cw-8); p.text("•", m+1, y); p.text(ls, m+6, y); y += ls.length*6 + 2.5;
   });
-  y = Math.max(y+14, 190);
-  p.setFont("helvetica","italic"); p.setFontSize(13);
-  p.text("Nom du locataire : ", m, y);
-  const lw = p.getTextWidth("Nom du locataire : ");
-  p.setFont("helvetica","normal"); p.text(nom, m+lw, y);
+  y = Math.max(y+14, 190)-11;
   /* observations du locataire */
   y += 11; p.setFont("helvetica","italic"); p.setFontSize(13); p.text("Observations éventuelles :", m, y);
   p.setFont("helvetica","normal"); p.setFontSize(12);
   const ob = String(quitus.obs||"").trim();
   if(signed){
-    y += 7; const ol = p.splitTextToSize(ob || "Aucune.", cw); p.text(ol, m, y); y += (ol.length-1)*6;
+    y += 7; const ol = p.splitTextToSize(ob || "SO", cw); p.text(ol, m, y); y += (ol.length-1)*6;
   } else {
     p.setDrawColor(150); p.setLineWidth(0.2); y += 8; p.line(m, y, W-m, y); y += 9; p.line(m, y, W-m, y);
   }
-  y += 14; p.setFont("helvetica","italic"); p.setFontSize(13); p.text("Signature :", m, y);
+  y += 14; p.setFont("helvetica","italic"); p.setFontSize(13);
+  p.text("Nom : ", m, y); const lw = p.getTextWidth("Nom : "); p.setFont("helvetica","normal"); p.text(nom, m+lw, y);
+  y += 12; p.setFont("helvetica","italic"); p.text("Signature :", m, y);
   p.setFont("helvetica","normal"); p.setFontSize(12);
   if(signed && quitus.sig){
     pdfFitImage(p, quitus.sig, m+28, y-8, 70, 30);
