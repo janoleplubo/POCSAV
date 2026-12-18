@@ -245,7 +245,6 @@ function renderQuitus(){
       + '<div style="margin:6px 0 10px 14px;padding:8px 12px 2px;border-left:3px solid #1b5fa8;background:#f3f7fb;"><div class="small-note" style="margin:0 0 6px;font-weight:700;color:#1b5fa8;">SAV uniquement (rien d\'imprimé si vide)</div><div class="grid2"><div class="field"><label>Réf. expert</label><input type="text" value="'+esc(q.refExpert)+'" oninput="qSet(\'refExpert\',this.value)"></div><div class="field"><label>Réf. DO</label><input type="text" value="'+esc(q.refDO)+'" oninput="qSet(\'refDO\',this.value)"></div></div></div>'
       + '<div class="field"><label>Nom du soussigné (locataire)</label><input type="text" autocomplete="name" value="'+esc(q.nom)+'" oninput="qSet(\'nom\',this.value)"></div>'
       + '<div class="field"><label>Réserves levées (une par ligne)</label><textarea rows="5" placeholder="ex. FSD 033683 : reprise peinture escalier" oninput="qSet(\'reserves\',this.value)">'+esc(q.reserves)+'</textarea></div>'
-      + qPhotosHtml()
       + '<div class="row-actions"><button class="btn secondary" onclick="qClose()">← Retour</button><button class="btn" onclick="qToPdf()">Continuer</button></div></div>';
   }
   if(q.step==="choice"){
