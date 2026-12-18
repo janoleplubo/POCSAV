@@ -176,7 +176,6 @@ function qAnnexe(D, o){
     p.setFont("helvetica","bold"); p.setFontSize(15); p.setTextColor(30,30,30); p.text("Annexe 1 : photos", m, m+7);
     p.setFont("helvetica","normal"); p.setFontSize(9); p.setTextColor(100,100,100);
     p.text("Quitus de levée de réserves - "+[quitus.chantier, quitus.appart].filter(Boolean).join(" - "), m, m+13);
-    p.setDrawColor(Q_ORANGE[0],Q_ORANGE[1],Q_ORANGE[2]); p.setLineWidth(0.4); p.line(m, m+16, W-m, m+16);
     ph.slice(s, s+4).forEach((it,i)=>{
       const col = i%2, row = Math.floor(i/2), x = m + col*(cellW+gap), y = m + 24 + row*rowH;
       const k = Math.min(cellW/it.w, boxH/it.h), dw = it.w*k, dh = it.h*k, dx = x + (cellW-dw)/2, dy = y + (boxH-dh)/2;
