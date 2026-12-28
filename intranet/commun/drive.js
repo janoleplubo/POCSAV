@@ -19,16 +19,20 @@ function driveB64(blob){ return new Promise((ok,ko)=>{ const r = new FileReader(
 async function driveSend(items, chantier){
   let c = driveCfg();
   if(!c.url || !c.code){ if(!driveSetup()) return; c = driveCfg(); if(!c.url || !c.code) return; }
-  let ok = 0, erreur = "";
+  let ok = 0, erreur = "", effacer = false;
   driveToast("Envoi vers le Drive…");
   for(const it of items){
+    let r;
     try{
       const body = JSON.stringify({ secret:c.code, chantier:chantier||"Sans chantier", nom:it.file, data:await driveB64(it.blob) });
-      const r = await fetch(c.url, { method:"POST", headers:{ "Content-Type":"text/plain;charset=utf-8" }, body });
+      r = await fetch(c.url, { method:"POST", headers:{ "Content-Type":"text/plain;charset=utf-8" }, body });
+    }catch(e){ erreur = "l'adresse n'a pas répondu (vérifiez l'adresse et le réseau) : "+(e.message||e.name); effacer = true; break; }
+    try{
       const j = await r.json();
-      if(j && j.ok) ok++; else erreur = (j && j.erreur) || "refusé";
-    }catch(e){ erreur = "pas de réseau ou adresse incorrecte"; break; }
+      if(j && j.ok) ok++; else { erreur = (j && j.erreur) || "refusé"; if(j && j.erreur==="code refusé") effacer = true; }
+    }catch(e){ erreur = "Google a répondu autre chose que prévu (code "+r.status+") : l'accès du déploiement n'est peut-être pas réglé sur « Tout le monde »"; effacer = true; break; }
   }
+  if(effacer && ok===0){ try{ localStorage.removeItem("pocDrive"); }catch(e){} erreur += ". Les réglages sont effacés : cliquez à nouveau pour les ressaisir"; }
   if(ok===items.length) driveToast(ok+" fichier(s) enregistré(s) sur le Drive, dossier « "+(chantier||"Sans chantier")+" ».");
   else driveToast("Drive : "+ok+" sur "+items.length+" enregistré(s). Problème : "+erreur+".");
 }
