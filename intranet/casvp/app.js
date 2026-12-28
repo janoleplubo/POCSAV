@@ -443,6 +443,7 @@ async function sharePdf(){
   toastMsg("Les "+parts.length+" fichier(s) sont téléchargés."+(copie?" L'objet et le texte du mail sont copiés : collez-les dans votre mail.":"")+" Joignez les fichiers au mail.");
   location.href = "mailto:?subject="+encodeURIComponent(t.objet)+"&body="+encodeURIComponent(t.corps+"\n\n(Les fichiers sont téléchargés sur votre appareil : à joindre à ce mail.)");
 }
+async function driveDossier(){ let parts; try{ parts = partsNow(); }catch(e){ driveToast("Erreur de préparation : "+e.message); return; } await driveSend(parts.map(p=>({file:p.file, blob:p.blob})), [(dossier.affaire||"").trim(), (dossier.nomChantier||"").trim()].filter(Boolean).join(" ")); }
 function dlPdf(){ const a=document.createElement("a"); a.href=lastPdfUrl; a.download=lastPdfFilename; document.body.appendChild(a); a.click(); a.remove(); }
 function generatePdf(withSigs, previewOnly){
   pdfWithSigs = !!withSigs;
@@ -711,6 +712,7 @@ function renderStep4(){
     h += '<button class="btn" style="width:100%;margin:6px 0 10px;" onclick="sharePdf()">✉ Partager par mail</button>';
     h += '<button class="btn secondary" style="width:100%;margin-bottom:10px;" onclick="dlParts()">⬇ Télécharger (un fichier par document)</button>';
     h += '<button class="btn secondary" style="width:100%;margin-bottom:10px;" onclick="dlPdf()">🖨 PDF complet (pour imprimer)</button>';
+    h += '<button class="btn secondary" style="width:100%;margin-bottom:10px;" onclick="driveDossier()">☁ Enregistrer sur le Drive</button>';
     h += '<button class="btn secondary" style="width:100%;" onclick="startSigning()">✍ '+(pdfWithSigs?'Modifier les signatures':'Ajouter les signatures')+'</button>';
     if(pdfWithSigs) h += '<button class="btn ghost" style="width:100%;margin-top:6px;" onclick="generatePdf(false)">Retirer les signatures</button>';
     h += '<div id="pvfinal" class="pv" style="margin-top:12px;"></div>';

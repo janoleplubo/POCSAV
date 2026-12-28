@@ -234,7 +234,8 @@ function qSave(){
 function qDoneBox(title){
   return '<div class="card"><h2>'+title+'</h2>'+(genMessage?'<div class="err-banner">'+esc(genMessage.text)+'</div>':'<div class="success-banner">'+esc(lastPdfFilename)+'</div>')
     + '<button class="btn" style="width:100%;margin-bottom:10px;" onclick="qShare()">✉ Partager par mail</button>'
-    + '<button class="btn secondary" style="width:100%;" onclick="dlPdf()">⬇ Télécharger le PDF</button>'
+    + '<button class="btn secondary" style="width:100%;margin-bottom:10px;" onclick="dlPdf()">⬇ Télécharger le PDF</button>'
+    + '<button class="btn secondary" style="width:100%;" onclick="driveSend([{file:lastPdfFilename,blob:lastPdfBlob}],quitus.chantier)">☁ Enregistrer sur le Drive</button>'
     + '<div id="pv" class="pv" style="margin-top:12px;"></div>'
     + '<div class="row-actions"><button class="btn secondary" onclick="quitus.step=\'choice\';render()">← Retour</button><button class="btn secondary" onclick="qReset()">Nouveau quitus</button></div></div>';
 }
