@@ -1,4 +1,4 @@
-const APP_VERSION = "98";
+const APP_VERSION = "100-test";
 function defaultConfig(){
   return {
     accessCode: "2104",
