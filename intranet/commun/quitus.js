@@ -209,10 +209,13 @@ function qGenerate(signed){
 }
 async function qShare(){
   const name = lastPdfFilename.replace(/\.pdf$/i,"");
+  const ch = [quitus.chantier, quitus.appart].filter(Boolean).join(", ");
+  const objet = "Quitus de levée de réserves, " + ch;
+  const corps = "Bonjour,\n\nVeuillez trouver ci-joint le quitus de levée de réserves du chantier " + ch + (quitus.mode==="signed" ? ", signé ce jour." : ".");
   try{ const file=new File([lastPdfBlob],lastPdfFilename,{type:"application/pdf"});
-    if(navigator.canShare && navigator.canShare({files:[file]})){ await navigator.share({files:[file],title:name,text:name}); return; }
+    if(navigator.canShare && navigator.canShare({files:[file]})){ await navigator.share({files:[file],title:objet,text:corps}); return; }
   }catch(e){ if(e&&e.name==="AbortError") return; }
-  dlPdf(); location.href="mailto:?subject="+encodeURIComponent(name)+"&body="+encodeURIComponent("Bonjour,\n\nVeuillez trouver ci-joint : "+name+" (fichier téléchargé sur votre appareil, à joindre).\n\nCordialement,\n"+(dossier.cdtNom||""));
+  dlPdf(); location.href="mailto:?subject="+encodeURIComponent(objet)+"&body="+encodeURIComponent(corps+"\n\n(Le fichier est téléchargé sur votre appareil : à joindre à ce mail.)");
 }
 function qToPdf(){
   const manque=[]; if(!quitus.chantier.trim()) manque.push("chantier"); if(!quitus.appart.trim()) manque.push("lieu"); if(!quitus.nom.trim()) manque.push("nom"); if(!quitus.reserves.trim()) manque.push("réserves");

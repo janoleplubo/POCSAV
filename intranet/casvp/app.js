@@ -381,15 +381,54 @@ function pdfFileName(){
   const name = (qhSeul ? [type,(dossier.affaire||"").trim()||(dossier.nomChantier||"").trim(),parts[4]].filter(Boolean).join(" ") : parts.filter(Boolean).join("-")) + (pdfWithSigs ? " signé" : "");
   return name.replace(/[\\/:*?"<>|]+/g,"-").replace(/\s+/g," ").trim();
 }
-/* Objet du mail = nom du fichier (sans .pdf) */
+/* ===== Fichiers séparés : un PDF par document (et par entreprise pour les fiches) =====
+   Imprimer = le grand PDF de l'aperçu ; Télécharger / Partager = un fichier par document. */
+function pdfParts(){
+  const d = dossier.docs, { jsPDF } = window.jspdf, parts = [];
+  const aff = (dossier.affaire||"").trim(), nom = (dossier.nomChantier||"").trim();
+  const sig = pdfWithSigs ? " signé" : "";
+  const clean = x=>String(x).replace(/[\\/:*?"<>|]+/g,"-").replace(/\s+/g," ").trim();
+  const mk = fn=>{ const pdf = new jsPDF({ unit:"mm", format:"a4", compress:true }); const D = new Doc(pdf); fn(D, pdf); return pdf.output("blob"); };
+  if(d.fiche) dossier.sousTraitants.forEach((st,i)=>{
+    const comp = st.type==="compagnon", ent = comp ? "POC" : (st.entreprise||"").trim();
+    parts.push({ kind:"fiche", name:clean(["Fiche de première intervention",aff,nom,ent].filter(Boolean).join("-")+sig),
+      desc:"la fiche de première intervention "+(comp?"des compagnons":ent?"de l'entreprise "+ent:"du sous-traitant "+(i+1)), who:comp?"":ent,
+      blob:mk(D=>renderFicheIntervention(D, st, i)) });
+  });
+  if(d.quartHeure){
+    const ini = (dossier.cdtNom||"").trim().split(/\s+/).filter(Boolean).map(w=>w[0].toUpperCase()).join("");
+    parts.push({ kind:"qh", name:clean(["1-4 dh sécurité", aff||nom, ini].filter(Boolean).join(" ")+sig), desc:"l'émargement du quart d'heure sécurité tenu ce jour", blob:mk(D=>renderQuartHeure(D)) });
+  }
+  if(d.urgence) parts.push({ kind:"urgence", name:clean(["Fiche d'urgence",aff,nom].filter(Boolean).join("-")), desc:"la fiche d'urgence", blob:mk(D=>renderUrgence(D)) });
+  if(d.affichages) parts.push({ kind:"aff", name:clean(["Affichages chantier",aff,nom].filter(Boolean).join("-")), desc:"les affichages du chantier", blob:mk((D,pdf)=>renderSignagePages(pdf, true)) });
+  const seen = {};
+  parts.forEach(p=>{ seen[p.name] = (seen[p.name]||0)+1; if(seen[p.name]>1) p.name += " ("+seen[p.name]+")"; p.file = p.name+".pdf"; });
+  return parts;
+}
+function mailTexte(parts){
+  const ch = [(dossier.affaire||"").trim(), (dossier.nomChantier||"").trim()].filter(Boolean).join(" ") || "—";
+  if(parts.length===1){
+    const p = parts[0];
+    if(p.kind==="fiche") return { objet:"Fiche de première intervention, chantier "+ch+(p.who?", entreprise "+p.who:""), corps:"Bonjour,\n\nVoici "+p.desc+" pour le chantier "+ch+"." };
+    if(p.kind==="qh") return { objet:"Quart d'heure sécurité, chantier "+ch, corps:"Bonjour,\n\nCi-joint l'émargement du quart d'heure sécurité tenu ce jour sur le chantier "+ch+"." };
+    if(p.kind==="urgence") return { objet:"Fiche d'urgence, chantier "+ch, corps:"Bonjour,\n\nCi-joint la fiche d'urgence du chantier "+ch+"." };
+    return { objet:"Affichages, chantier "+ch, corps:"Bonjour,\n\nCi-joint les affichages du chantier "+ch+"." };
+  }
+  return { objet:"Documents du chantier "+ch, corps:"Bonjour,\n\nVeuillez trouver ci-joint les documents du chantier "+ch+" :\n"+parts.map(p=>"- "+p.desc.charAt(0).toUpperCase()+p.desc.slice(1)).join("\n") };
+}
+function dlBlob(blob, name){ const u=URL.createObjectURL(blob), a=document.createElement("a"); a.href=u; a.download=name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(u),30000); }
+async function dlParts(){
+  const parts = pdfParts();
+  for(const p of parts){ dlBlob(p.blob, p.file); await new Promise(r=>setTimeout(r,400)); }
+}
 async function sharePdf(){
-  const objet = lastPdfFilename.replace(/\.pdf$/i,"");
-  const corps = "Bonjour,\n\nVeuillez trouver ci-joint : "+objet+".\n\nCordialement,\n"+(dossier.cdtNom||"");
+  const parts = pdfParts(), t = mailTexte(parts);
   try{
-    const file = new File([lastPdfBlob], lastPdfFilename, {type:"application/pdf"});
-    if(navigator.canShare && navigator.canShare({files:[file]})){ await navigator.share({files:[file], title:objet, text:corps}); return; }
+    const files = parts.map(p=>new File([p.blob], p.file, {type:"application/pdf"}));
+    if(navigator.canShare && navigator.canShare({files})){ await navigator.share({files, title:t.objet, text:t.corps}); return; }
   }catch(e){ if(e && e.name==="AbortError") return; }
-  dlPdf(); location.href = "mailto:?subject="+encodeURIComponent(objet)+"&body="+encodeURIComponent(corps+"\n\n(Le PDF est téléchargé sur votre appareil : à joindre à ce mail.)");
+  await dlParts();
+  location.href = "mailto:?subject="+encodeURIComponent(t.objet)+"&body="+encodeURIComponent(t.corps+"\n\n(Les fichiers sont téléchargés sur votre appareil : à joindre à ce mail.)");
 }
 function dlPdf(){ const a=document.createElement("a"); a.href=lastPdfUrl; a.download=lastPdfFilename; document.body.appendChild(a); a.click(); a.remove(); }
 function generatePdf(withSigs, previewOnly){
@@ -656,7 +695,8 @@ function renderStep4(){
   if(pdfReady && lastPdfBlob){
     h += '<div class="success-banner">'+esc(lastPdfFilename)+(pdfWithSigs?'<br>Avec signatures':'')+'</div>';
     h += '<button class="btn" style="width:100%;margin:6px 0 10px;" onclick="sharePdf()">✉ Partager par mail</button>';
-    h += '<button class="btn secondary" style="width:100%;margin-bottom:10px;" onclick="dlPdf()">⬇ Télécharger</button>';
+    h += '<button class="btn secondary" style="width:100%;margin-bottom:10px;" onclick="dlParts()">⬇ Télécharger (un fichier par document)</button>';
+    h += '<button class="btn secondary" style="width:100%;margin-bottom:10px;" onclick="dlPdf()">🖨 PDF complet (pour imprimer)</button>';
     h += '<button class="btn secondary" style="width:100%;" onclick="startSigning()">✍ '+(pdfWithSigs?'Modifier les signatures':'Ajouter les signatures')+'</button>';
     if(pdfWithSigs) h += '<button class="btn ghost" style="width:100%;margin-top:6px;" onclick="generatePdf(false)">Retirer les signatures</button>';
     h += '<div id="pvfinal" class="pv" style="margin-top:12px;"></div>';
