@@ -418,16 +418,29 @@ function mailTexte(parts){
 }
 function dlBlob(blob, name){ const u=URL.createObjectURL(blob), a=document.createElement("a"); a.href=u; a.download=name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(u),30000); }
 async function dlParts(){
-  const parts = pdfParts();
+  const parts = partsNow();
   for(const p of parts){ dlBlob(p.blob, p.file); await new Promise(r=>setTimeout(r,400)); }
 }
+let partsCache = null;
+function partsNow(){ if(!partsCache || partsCache.key!==lastPdfBlob) partsCache = { key:lastPdfBlob, parts:pdfParts() }; return partsCache.parts; }
+function toastMsg(txt){
+  let t = document.getElementById("toastmsg");
+  if(!t){ t = document.createElement("div"); t.id = "toastmsg"; t.style.cssText = "position:fixed;left:12px;right:12px;bottom:84px;z-index:99;background:#222;color:#fff;padding:12px 14px;border-radius:4px;font-size:14px;line-height:1.4;"; document.body.appendChild(t); }
+  t.textContent = txt; t.style.display = "block"; clearTimeout(t._h); t._h = setTimeout(()=>{ t.style.display="none"; }, 12000);
+}
 async function sharePdf(){
-  const parts = pdfParts(), t = mailTexte(parts);
+  let parts, t;
+  try{ parts = partsNow(); t = mailTexte(parts); }catch(e){ console.error(e); toastMsg("Erreur de préparation des fichiers : "+e.message); return; }
+  /* 1) feuille de partage du téléphone, avec tous les fichiers joints */
   try{
     const files = parts.map(p=>new File([p.blob], p.file, {type:"application/pdf"}));
     if(navigator.canShare && navigator.canShare({files})){ await navigator.share({files, title:t.objet, text:t.corps}); return; }
-  }catch(e){ if(e && e.name==="AbortError") return; }
+  }catch(e){ if(e && e.name==="AbortError") return; console.warn("partage refusé", e); }
+  /* 2) sinon : fichiers téléchargés, texte du mail copié, mail ouvert */
   await dlParts();
+  let copie = false;
+  try{ await navigator.clipboard.writeText("Objet : "+t.objet+"\n\n"+t.corps); copie = true; }catch(e){}
+  toastMsg("Les "+parts.length+" fichier(s) sont téléchargés."+(copie?" L'objet et le texte du mail sont copiés : collez-les dans votre mail.":"")+" Joignez les fichiers au mail.");
   location.href = "mailto:?subject="+encodeURIComponent(t.objet)+"&body="+encodeURIComponent(t.corps+"\n\n(Les fichiers sont téléchargés sur votre appareil : à joindre à ce mail.)");
 }
 function dlPdf(){ const a=document.createElement("a"); a.href=lastPdfUrl; a.download=lastPdfFilename; document.body.appendChild(a); a.click(); a.remove(); }
@@ -457,6 +470,7 @@ function generatePdf(withSigs, previewOnly){
     lastPdfUrl = URL.createObjectURL(blob);
     lastPdfBlob = blob;
     lastPdfFilename = filename;
+    setTimeout(()=>{ try{ partsNow(); }catch(e){} }, 400);
     if(previewOnly) return true;
     pdfReady = true;
     genMessage = {type:"success", text:"PDF prêt : "+filename};
