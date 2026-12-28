@@ -713,6 +713,7 @@ function renderStep4(){
     h += '<button class="btn secondary" style="width:100%;margin-bottom:10px;" onclick="dlParts()">⬇ Télécharger (un fichier par document)</button>';
     h += '<button class="btn secondary" style="width:100%;margin-bottom:10px;" onclick="dlPdf()">🖨 PDF complet (pour imprimer)</button>';
     h += '<button class="btn secondary" style="width:100%;margin-bottom:10px;" onclick="driveDossier()">☁ Enregistrer sur le Drive</button>';
+    h += '<button class="btn ghost" style="width:100%;margin-bottom:10px;" onclick="driveSetup()">Réglages du Drive (adresse et code)</button>';
     h += '<button class="btn secondary" style="width:100%;" onclick="startSigning()">✍ '+(pdfWithSigs?'Modifier les signatures':'Ajouter les signatures')+'</button>';
     if(pdfWithSigs) h += '<button class="btn ghost" style="width:100%;margin-top:6px;" onclick="generatePdf(false)">Retirer les signatures</button>';
     h += '<div id="pvfinal" class="pv" style="margin-top:12px;"></div>';

@@ -236,6 +236,7 @@ function qDoneBox(title){
     + '<button class="btn" style="width:100%;margin-bottom:10px;" onclick="qShare()">✉ Partager par mail</button>'
     + '<button class="btn secondary" style="width:100%;margin-bottom:10px;" onclick="dlPdf()">⬇ Télécharger le PDF</button>'
     + '<button class="btn secondary" style="width:100%;" onclick="driveSend([{file:lastPdfFilename,blob:lastPdfBlob}],quitus.chantier)">☁ Enregistrer sur le Drive</button>'
+    + '<button class="btn ghost" style="width:100%;margin-top:10px;" onclick="driveSetup()">Réglages du Drive (adresse et code)</button>'
     + '<div id="pv" class="pv" style="margin-top:12px;"></div>'
     + '<div class="row-actions"><button class="btn secondary" onclick="quitus.step=\'choice\';render()">← Retour</button><button class="btn secondary" onclick="qReset()">Nouveau quitus</button></div></div>';
 }
